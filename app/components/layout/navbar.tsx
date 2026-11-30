@@ -27,8 +27,29 @@ export default function Navbar() {
   const { navigateWithBlinds, prefetchWithBlinds } = useColumnBlinds()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isMenuButtonHovered, setIsMenuButtonHovered] = useState(false)
+  const [hideForLoader, setHideForLoader] = useState(true)
 
   const isDarkPage = pathname === "/lab/specimen"
+
+  // Hide floating nav logo while the initial Preloader screen is active
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    if (sessionStorage.getItem("portfolio-preloader-shown") === "true") {
+      setHideForLoader(false)
+      return
+    }
+
+    const revealLogo = () => setHideForLoader(false)
+    window.addEventListener("preloader-complete", revealLogo)
+    window.addEventListener("welcome-finished", revealLogo)
+    const fallbackTimer = setTimeout(revealLogo, 2500)
+
+    return () => {
+      window.removeEventListener("preloader-complete", revealLogo)
+      window.removeEventListener("welcome-finished", revealLogo)
+      clearTimeout(fallbackTimer)
+    }
+  }, [])
 
   // Idle prefetch for primary destinations (/work, /about, /lab)
   useEffect(() => {
@@ -151,7 +172,9 @@ export default function Navbar() {
           if (pathname !== "/") prefetchWithBlinds("/")
         }}
         aria-label="Varun Gupta Portfolio — Home"
-        className="fixed z-[10020] top-[max(20px,env(safe-area-inset-top))] left-[max(20px,env(safe-area-inset-left))] md:top-8 md:left-10 cursor-pointer w-11 h-11 md:w-14 md:h-14 flex items-center justify-center p-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-orange-500 rounded-sm group transition-transform duration-200 hover:scale-105 active:scale-95"
+        className={`fixed z-[10020] top-[max(20px,env(safe-area-inset-top))] left-[max(20px,env(safe-area-inset-left))] md:top-8 md:left-10 cursor-pointer w-11 h-11 md:w-14 md:h-14 flex items-center justify-center p-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-orange-500 rounded-sm group transition-[transform,opacity] duration-300 hover:scale-105 active:scale-95 ${
+          hideForLoader ? "opacity-0 pointer-events-none" : "opacity-100"
+        }`}
         style={{
           mixBlendMode: "difference",
         }}

@@ -206,6 +206,38 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
     return () => { tl?.kill() }
   }, [])
 
+  // Window parallax on work card images
+  useEffect(() => {
+    const root = branchContainerRef.current
+    if (!root) return
+
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const cards = root.querySelectorAll<HTMLElement>('[data-work-card]')
+      cards.forEach((card) => {
+        const inner = card.querySelector<HTMLElement>('[data-card-parallax]')
+        if (!inner) return
+        gsap.fromTo(
+          inner,
+          { yPercent: -8, scale: 1.12 },
+          {
+            yPercent: 0,
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'center center',
+              scrub: true,
+            },
+          }
+        )
+      })
+    })
+
+    return () => mm.revert()
+  }, [])
+
   return (
     <div>
 
@@ -352,13 +384,18 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
               className="relative overflow-hidden order-1 md:order-2 aspect-square block bg-gray-100"
             >
               {work.image && (
-                <Image
-                  src={work.image}
-                  alt={work.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className={`object-cover ${work.title === 'Jio Tesseract' ? 'object-left' : 'object-center'}${work.available ? '' : ' blur-sm brightness-75'}`}
-                />
+                <div
+                  data-card-parallax
+                  className="absolute inset-0 origin-top will-change-transform"
+                >
+                  <Image
+                    src={work.image}
+                    alt={work.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className={`object-cover ${work.title === 'Jio Tesseract' ? 'object-left' : 'object-center'}${work.available ? '' : ' blur-sm brightness-75'}`}
+                  />
+                </div>
               )}
               {!work.available && (
                 <div className="absolute inset-0 flex items-center justify-center">

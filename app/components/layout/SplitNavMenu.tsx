@@ -210,19 +210,22 @@ export default function SplitNavMenu({
   const linkVariants = {
     hidden: {
       opacity: 0,
-      y: shouldReduceMotion ? 0 : 16,
+      filter: shouldReduceMotion ? "blur(0px)" : "blur(12px)",
+      y: shouldReduceMotion ? 0 : 14,
     },
     visible: (i: number) => ({
       opacity: 1,
+      filter: "blur(0px)",
       y: 0,
       transition: {
-        delay: shouldReduceMotion ? 0 : 0.16 + i * 0.045,
-        duration: shouldReduceMotion ? 0.15 : 0.4,
-        ease: [0.16, 1, 0.3, 1] as const,
+        delay: shouldReduceMotion ? 0 : 0.14 + i * 0.08,
+        duration: shouldReduceMotion ? 0.15 : 0.55,
+        ease: [0.22, 1, 0.36, 1] as const,
       },
     }),
     exit: {
       opacity: 0,
+      filter: shouldReduceMotion ? "blur(0px)" : "blur(6px)",
       y: shouldReduceMotion ? 0 : 8,
       transition: { duration: 0.15 },
     },
@@ -231,15 +234,17 @@ export default function SplitNavMenu({
   const bottomVariants = {
     hidden: {
       opacity: 0,
+      filter: shouldReduceMotion ? "blur(0px)" : "blur(8px)",
       y: shouldReduceMotion ? 0 : 12,
     },
     visible: {
       opacity: 1,
+      filter: "blur(0px)",
       y: 0,
       transition: {
-        delay: shouldReduceMotion ? 0 : 0.16 + items.length * 0.045 + 0.04,
-        duration: shouldReduceMotion ? 0.15 : 0.35,
-        ease: [0.16, 1, 0.3, 1] as const,
+        delay: shouldReduceMotion ? 0 : 0.14 + items.length * 0.08,
+        duration: shouldReduceMotion ? 0.15 : 0.45,
+        ease: [0.22, 1, 0.36, 1] as const,
       },
     },
     exit: {

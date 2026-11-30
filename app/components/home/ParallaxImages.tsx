@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import AngelRevealFigure from './AngelRevealFigure'
@@ -27,6 +27,78 @@ export default function ParallaxImages() {
   const tejasDesktop = useRef<HTMLDivElement>(null)
   const abhayMobile = useRef<HTMLDivElement>(null)
   const tejasMobile = useRef<HTMLDivElement>(null)
+  const [entranceReady, setEntranceReady] = useState(false)
+
+  // Wait for Preloader / transition to finish before gliding angels in
+  useEffect(() => {
+    let triggered = false
+    const onDone = () => {
+      if (triggered) return
+      triggered = true
+      setEntranceReady(true)
+    }
+
+    window.addEventListener('page-transition-complete', onDone)
+    window.addEventListener('preloader-complete', onDone)
+    window.addEventListener('welcome-finished', onDone)
+
+    const preloaderDone =
+      typeof window !== 'undefined' &&
+      sessionStorage.getItem('portfolio-preloader-shown') === 'true'
+
+    if (preloaderDone) {
+      onDone()
+      return
+    }
+
+    const timer = setTimeout(onDone, 1800)
+
+    return () => {
+      window.removeEventListener('page-transition-complete', onDone)
+      window.removeEventListener('preloader-complete', onDone)
+      window.removeEventListener('welcome-finished', onDone)
+      clearTimeout(timer)
+    }
+  }, [])
+
+  // X-axis slide-in + focus pull synced with HeroContent text animation
+  useEffect(() => {
+    if (!entranceReady) return
+    const leftEls = Array.from(document.querySelectorAll<HTMLElement>('[data-angel-glide="left"]'))
+    const rightEls = Array.from(document.querySelectorAll<HTMLElement>('[data-angel-glide="right"]'))
+    if (leftEls.length === 0 && rightEls.length === 0) return
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reducedMotion) {
+      gsap.set([...leftEls, ...rightEls], { opacity: 1, x: 0, filter: 'none' })
+      return
+    }
+
+    const tl = gsap.timeline({ defaults: { duration: 0.65, ease: 'power2.out' } })
+    if (leftEls.length > 0) {
+      tl.fromTo(
+        leftEls,
+        { opacity: 0, x: -70, filter: 'blur(6px)' },
+        { opacity: 1, x: 0, filter: 'blur(0px)' },
+        0.06
+      )
+    }
+    if (rightEls.length > 0) {
+      tl.fromTo(
+        rightEls,
+        { opacity: 0, x: 70, filter: 'blur(6px)' },
+        { opacity: 1, x: 0, filter: 'blur(0px)' },
+        0.14
+      )
+    }
+
+    return () => {
+      tl.kill()
+    }
+  }, [entranceReady])
 
   // Clean up any leftover dev tuning storage
   useEffect(() => {
@@ -100,25 +172,27 @@ export default function ParallaxImages() {
             zIndex: 2,
           }}
         >
-          <div
-            style={{
-              transform: 'rotate(-12deg) scale(1.575)',
-              transformOrigin: 'center center',
-            }}
-          >
-            <AngelRevealFigure
-              name="left"
-              src={ABHAY.bw}
-              paintedSrc={ABHAY.color}
-              alt="Abhay - Client Collaboration"
-              width={ABHAY.width}
-              height={ABHAY.height}
-              priority
-              loading="eager"
-              fetchPriority="high"
-              sizes="(max-width: 1024px) 50vw, 640px"
-              className="w-full h-auto object-contain block"
-            />
+          <div data-angel-glide="left" style={{ opacity: 0, willChange: 'transform, opacity, filter' }}>
+            <div
+              style={{
+                transform: 'rotate(-12deg) scale(1.575)',
+                transformOrigin: 'center center',
+              }}
+            >
+              <AngelRevealFigure
+                name="left"
+                src={ABHAY.bw}
+                paintedSrc={ABHAY.color}
+                alt="Abhay - Client Collaboration"
+                width={ABHAY.width}
+                height={ABHAY.height}
+                priority
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 1024px) 50vw, 640px"
+                className="w-full h-auto object-contain block"
+              />
+            </div>
           </div>
         </div>
 
@@ -134,24 +208,26 @@ export default function ParallaxImages() {
             zIndex: 2,
           }}
         >
-          <div
-            style={{
-              transform: 'rotate(-32deg) scale(1.5)',
-              transformOrigin: 'center center',
-            }}
-          >
-            <AngelRevealFigure
-              name="right"
-              src={TEJAS.bw}
-              paintedSrc={TEJAS.color}
-              alt="Tejas - Client Collaboration"
-              width={TEJAS.width}
-              height={TEJAS.height}
-              loading="eager"
-              fetchPriority="low"
-              sizes="(max-width: 1024px) 50vw, 550px"
-              className="w-full h-auto object-contain block"
-            />
+          <div data-angel-glide="right" style={{ opacity: 0, willChange: 'transform, opacity, filter' }}>
+            <div
+              style={{
+                transform: 'rotate(-32deg) scale(1.5)',
+                transformOrigin: 'center center',
+              }}
+            >
+              <AngelRevealFigure
+                name="right"
+                src={TEJAS.bw}
+                paintedSrc={TEJAS.color}
+                alt="Tejas - Client Collaboration"
+                width={TEJAS.width}
+                height={TEJAS.height}
+                loading="eager"
+                fetchPriority="low"
+                sizes="(max-width: 1024px) 50vw, 550px"
+                className="w-full h-auto object-contain block"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -169,26 +245,28 @@ export default function ParallaxImages() {
           zIndex: 2,
         }}
       >
-        <div
-          style={{
-            transform: 'rotate(-2deg) scale(1.26)',
-            transformOrigin: 'center center',
-          }}
-        >
-          <AngelRevealFigure
-            name="left"
-            src={ABHAY.bw}
-            paintedSrc={ABHAY.color}
-            alt="Abhay - Client Collaboration"
-            width={270}
-            height={180}
-            priority
-            loading="eager"
-            fetchPriority="high"
-            sizes="270px"
-            wave={true}
-            className="w-full h-auto object-contain block"
-          />
+        <div data-angel-glide="left" style={{ opacity: 0, willChange: 'transform, opacity, filter' }}>
+          <div
+            style={{
+              transform: 'rotate(-2deg) scale(1.26)',
+              transformOrigin: 'center center',
+            }}
+          >
+            <AngelRevealFigure
+              name="left"
+              src={ABHAY.bw}
+              paintedSrc={ABHAY.color}
+              alt="Abhay - Client Collaboration"
+              width={270}
+              height={180}
+              priority
+              loading="eager"
+              fetchPriority="high"
+              sizes="270px"
+              wave={true}
+              className="w-full h-auto object-contain block"
+            />
+          </div>
         </div>
       </div>
 
@@ -204,25 +282,27 @@ export default function ParallaxImages() {
           zIndex: 2,
         }}
       >
-        <div
-          style={{
-            transform: 'rotate(-20deg) scale(1.2)',
-            transformOrigin: 'center center',
-          }}
-        >
-          <AngelRevealFigure
-            name="right"
-            src={TEJAS.bw}
-            paintedSrc={TEJAS.color}
-            alt="Tejas - Client Collaboration"
-            width={236}
-            height={236}
-            loading="eager"
-            fetchPriority="low"
-            sizes="236px"
-            wave={true}
-            className="w-full h-auto object-contain block"
-          />
+        <div data-angel-glide="right" style={{ opacity: 0, willChange: 'transform, opacity, filter' }}>
+          <div
+            style={{
+              transform: 'rotate(-20deg) scale(1.2)',
+              transformOrigin: 'center center',
+            }}
+          >
+            <AngelRevealFigure
+              name="right"
+              src={TEJAS.bw}
+              paintedSrc={TEJAS.color}
+              alt="Tejas - Client Collaboration"
+              width={236}
+              height={236}
+              loading="eager"
+              fetchPriority="low"
+              sizes="236px"
+              wave={true}
+              className="w-full h-auto object-contain block"
+            />
+          </div>
         </div>
       </div>
     </>

@@ -92,13 +92,8 @@ export default function Preloader() {
       gsap.to(solidLogoRef.current, { opacity: 1, duration: 0.3 })
     }
 
-    // 4. Initial state for hero elements (hide them initially for preloader stagger reveal)
+    // 4. Initial state for non-HeroContent shell elements (pillars & navbar)
     const pillars = document.querySelectorAll("[data-hero-pillar]")
-    const angelsLeft = document.querySelectorAll('[data-hero-angel="left"]')
-    const angelsRight = document.querySelectorAll('[data-hero-angel="right"]')
-    const heading = document.querySelector('[data-hero-element="heading"]')
-    const tagline = document.querySelector('[data-hero-element="tagline"]')
-    const email = document.querySelector('[data-hero-element="email"]')
     const navbar = document.querySelector('[data-hero-element="navbar"]')
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -116,17 +111,13 @@ export default function Preloader() {
         lenis.start()
       }
       setIsDone(true)
+      window.dispatchEvent(new CustomEvent("preloader-complete"))
       clearInterval(alignInterval)
       return
     }
 
-    // Set initial hidden states for hero elements
+    // Set initial hidden states for pillars & navbar only (HeroContent/ParallaxImages own hero text, angels & email)
     if (pillars.length) gsap.set(pillars, { opacity: 0 })
-    if (angelsLeft.length) gsap.set(angelsLeft, { opacity: 0, x: -40 })
-    if (angelsRight.length) gsap.set(angelsRight, { opacity: 0, x: 40 })
-    if (heading) gsap.set(heading, { opacity: 0, y: 20 })
-    if (tagline) gsap.set(tagline, { opacity: 0, y: 20 })
-    if (email) gsap.set(email, { opacity: 0, y: 20 })
     if (navbar) gsap.set(navbar, { opacity: 0, y: -40 })
 
     // 5. Essential page loading progress tracking (does not wait for offscreen media)
@@ -220,11 +211,13 @@ export default function Preloader() {
             lenis.start()
           }
           setIsDone(true)
-          window.dispatchEvent(new CustomEvent("preloader-complete"))
         },
       })
 
-      // Step 1: Counter & progress line fade out (~0.3s)
+      // Fire preloader-complete immediately as the white panel begins lifting so hero animations start with zero gap
+      window.dispatchEvent(new CustomEvent("preloader-complete"))
+
+      // Step 1: Counter & progress line fade out (~0.18s)
       if (counterWrapperRef.current) {
         tl.to(counterWrapperRef.current, {
           opacity: 0,
@@ -233,7 +226,7 @@ export default function Preloader() {
         })
       }
 
-      // Step 2 & 3: White panel fades out (~0.7s) AND solid logo crossfades to 0 (~0.5s)
+      // Step 2 & 3: White panel fades out AND solid logo crossfades to 0
       if (panelRef.current) {
         tl.to(
           panelRef.current,
@@ -258,38 +251,13 @@ export default function Preloader() {
         )
       }
 
-      // Step 4: Staggered Hero Section Reveal as panel fades out
-      const staggerTime = "<+=0.1"
-
-      // 4a. Side columns & Angel illustrations fade in from sides
+      // Step 4: Pillars & Navbar reveal as panel lifts
+      const staggerTime = "<+=0.08"
       if (pillars.length) {
         tl.to(pillars, { opacity: 0.18, duration: 0.6, ease: "power2.out" }, staggerTime)
       }
-      if (angelsLeft.length) {
-        tl.to(angelsLeft, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, "<")
-      }
-      if (angelsRight.length) {
-        tl.to(angelsRight, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, "<")
-      }
-
-      // 4b. "Varun Gupta" heading
-      if (heading) {
-        tl.to(heading, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, `<+=${PRELOADER_CONFIG.HERO_STAGGER_DELAY}`)
-      }
-
-      // 4c. Tagline
-      if (tagline) {
-        tl.to(tagline, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, `<+=${PRELOADER_CONFIG.HERO_STAGGER_DELAY}`)
-      }
-
-      // 4d. Email section / pill
-      if (email) {
-        tl.to(email, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, `<+=${PRELOADER_CONFIG.HERO_STAGGER_DELAY}`)
-      }
-
-      // 4e. Navbar slides down from top
       if (navbar) {
-        tl.to(navbar, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.4)" }, `<+=${PRELOADER_CONFIG.HERO_STAGGER_DELAY}`)
+        tl.to(navbar, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, staggerTime)
       }
     }
 

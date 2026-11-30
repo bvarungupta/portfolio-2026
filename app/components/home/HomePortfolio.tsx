@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { Rise } from "cube-motion/react"
+import HeroContent from "./HeroContent"
 import WorkGallery from "./workGallery"
 import ParallaxImages from "./ParallaxImages"
 import EmailSection from "./EmailSection"
@@ -41,30 +41,9 @@ export default function HomePortfolio() {
         <div className="relative min-h-[calc(100vh-120px)] flex flex-col justify-center items-center text-center gap-6 overflow-hidden md:overflow-visible">
           <ParallaxImages />
 
-          <Rise as="div" targets="children" className="relative flex flex-col items-center gap-6 -translate-y-9 md:translate-y-0" style={{ zIndex: 5 }}>
-            <Image
-              id="hero-logo-outline"
-              src="/images/common/vg-outline.svg"
-              alt="Varun Gupta Portfolio Logo"
-              width={48}
-              height={48}
-              className="opacity-50"
-              style={{ marginBottom: "70px" }}
-            />
-            <h1 data-hero-element="heading" className="text-4xl md:text-5xl tracking-tight text-black">
-              <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.5em" }}>V</span><span style={{ fontFamily: "SatishSans, sans-serif", marginLeft: "4px" }}>arun </span>
-              <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.5em" }}>G</span><span style={{ fontFamily: "SatishSans, sans-serif", marginLeft: "4px" }}>upta</span>
-            </h1>
-            <p
-              data-hero-element="tagline"
-              className="text-sm md:text-base text-gray-600 leading-relaxed max-w-md"
-              style={{ fontFamily: "FunnelDisplay, sans-serif", fontWeight: "300" }}
-            >
-              I design what early-stage startups need to exist. Brand, product, and system. From first brief to live product.
-            </p>
-          </Rise>
+          <HeroContent />
 
-          <div data-hero-element="email" className="absolute bottom-36 md:bottom-20 left-0 right-0 flex justify-center items-center" style={{ zIndex: 5 }}>
+          <div data-hero-element="email" className="absolute bottom-36 md:bottom-20 left-0 right-0 flex justify-center items-center" style={{ zIndex: 5, opacity: 0 }}>
             <EmailSection />
           </div>
         </div>
