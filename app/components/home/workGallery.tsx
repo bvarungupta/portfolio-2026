@@ -248,24 +248,30 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
       >
         {/* Inner wrapper: height = text height only, so top:50% = text midline */}
         <div className="relative">
-          {/* Line: spans full content width, vertically centred with the text */}
+          {/* Line: spans between the separated words, vertically centred with the text */}
           <div
             ref={lineEl}
             className="absolute inset-x-0 border-t border-gray-300"
-            style={{ top: '50%' }}
+            style={{
+              top: '50%',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, transparent 12%, black 16%, black 84%, transparent 88%, transparent 100%)',
+              maskImage:
+                'linear-gradient(to right, transparent 0%, transparent 12%, black 16%, black 84%, transparent 88%, transparent 100%)',
+            }}
           />
 
           {/* Words: start naturally centered side-by-side */}
           <div className="relative flex items-baseline justify-center gap-2">
             <h2
               ref={selectedEl}
-              className="relative bg-white pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
+              className="relative pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
             >
               <span style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.5em' }}>S</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>elected</span>
             </h2>
             <h2
               ref={worksEl}
-              className="relative bg-white pl-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
+              className="relative pl-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
             >
               <span style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.5em' }}>W</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>orks</span>
             </h2>

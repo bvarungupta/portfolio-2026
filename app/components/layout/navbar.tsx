@@ -12,8 +12,8 @@ gsap.registerPlugin(ScrollToPlugin)
 
 const splitNavItems: SplitNavMenuItem[] = [
   { name: "Home", href: "/" },
-  { name: "Work", href: "/work" },
   { name: "About", href: "/about" },
+  { name: "Work", href: "/work" },
   { name: "Lab", href: "/lab" },
   {
     name: "Resume",

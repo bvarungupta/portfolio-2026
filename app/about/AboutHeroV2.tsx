@@ -525,7 +525,7 @@ export default function AboutHeroV2() {
           {/* Subtitle */}
           <p
             ref={subtitleRef}
-            className="text-[16px] sm:text-xl md:text-[21px] text-gray-500 font-light italic mt-1 sm:mt-1.5 tracking-[-0.01em] leading-snug sm:leading-normal"
+            className="text-[16px] sm:text-xl md:text-[21px] text-[#161616]/80 font-light italic mt-1 sm:mt-1.5 tracking-[-0.01em] leading-snug sm:leading-normal"
             style={{ fontFamily: "FunnelDisplay, sans-serif" }}
           >
             product designer. chronic overthinker. details guy.

@@ -3,6 +3,7 @@ import HeroContent from "./HeroContent"
 import WorkGallery from "./workGallery"
 import ParallaxImages from "./ParallaxImages"
 import EmailSection from "./EmailSection"
+import HeroCloudAtmosphere from "./HeroCloudAtmosphere"
 import VisualIdentityGallery from "./visualIdentityGallery"
 import dynamic from "next/dynamic"
 
@@ -16,7 +17,8 @@ import DeferredVisualExplorations from "./DeferredVisualExplorations"
 
 export default function HomePortfolio() {
   return (
-    <div className="bg-white relative">
+    <div className="bg-white relative overflow-x-clip">
+      <HeroCloudAtmosphere />
 
       <Image
         data-hero-pillar="left"
@@ -38,7 +40,7 @@ export default function HomePortfolio() {
       />
 
       <div className="max-w-5xl mx-auto px-6 md:px-10">
-        <div className="relative min-h-[calc(100vh-120px)] flex flex-col justify-center items-center text-center gap-6 overflow-hidden md:overflow-visible">
+        <div className="relative min-h-[calc(100vh-120px)] flex flex-col justify-center items-center text-center gap-6 overflow-x-clip md:overflow-visible">
           <ParallaxImages />
 
           <HeroContent />

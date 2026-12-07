@@ -7,10 +7,12 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { DISABLE_WELCOME } from '../../lib/welcomeConfig'
 import AngelRevealFigure from '../home/AngelRevealFigure'
+import FooterCloudAtmosphere from './FooterCloudAtmosphere'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const EMAIL_ADDRESS = 'bvarungupta@gmail.com'
+const CAL_BOOKING_URL = 'https://cal.com/bvarungupta/15min'
 
 const socialLinks = [
   { label: 'LinkedIn', href: 'https://linkedin.com/in/bvarungupta', icon: '/images/HomeImages/linkedin.svg', color: '#0077b5' },
@@ -23,6 +25,31 @@ export default function Footer() {
   const [welcomeActive, setWelcomeActive] = useState(!DISABLE_WELCOME)
   const [hoveredLink, setHoveredLink] = useState<string | null>(null)
   const [mailCopied, setMailCopied] = useState(false)
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS)
+    } catch {
+      const el = document.createElement('textarea')
+      el.value = EMAIL_ADDRESS
+      el.style.cssText = 'position:fixed;opacity:0;pointer-events:none;'
+      document.body.appendChild(el)
+      el.focus()
+      el.select()
+      document.execCommand('copy')
+      document.body.removeChild(el)
+    }
+    setMailCopied(true)
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    copyTimerRef.current = setTimeout(() => setMailCopied(false), 1500)
+  }
 
   const footerRef = useRef<HTMLElement>(null)
   const leftCloudRef = useRef<HTMLDivElement>(null)
@@ -160,12 +187,15 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className={`${pathname?.startsWith('/lab/iso-pad') ? 'mt-0' : 'mt-20'} relative bg-white pt-[calc(48vw_+_16px)] sm:pt-12 pb-[calc(49vw_-_22px)] sm:pb-6 overflow-hidden ${
+      className={`${pathname?.startsWith('/lab/iso-pad') ? 'mt-0' : 'mt-20'} relative bg-white pt-[calc(48vw_+_16px)] sm:pt-12 pb-[calc(49vw_-_22px)] sm:pb-6 overflow-x-clip ${
         pathname === '/' && welcomeActive ? 'invisible pointer-events-none' : ''
       }`}
     >
+      {/* ── Atmospheric Cloud Shader Backdrop (Seamless Top & Bottom Fade) ── */}
+      <FooterCloudAtmosphere />
+
       {/* ── Parallax Cloud Layer with WebGL Shader Reveal ── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-[1]">
         {/* Left Cloud: Anchored at top-0 on mobile; on desktop brought closer, dynamically moving away as screen size shrinks (zero overlap) */}
         <div
           ref={leftCloudRef}
@@ -174,7 +204,7 @@ export default function Footer() {
         >
           <AngelRevealFigure
             name="footer-left"
-            src="/images/footer/leftcloud-bw.webp"
+            src="/images/footer/leftcloud-color.webp"
             paintedSrc="/images/footer/leftcloud-color.webp?v=30"
             alt="Left Cloud Atmosphere"
             width={3548}
@@ -195,7 +225,7 @@ export default function Footer() {
         >
           <AngelRevealFigure
             name="footer-right"
-            src="/images/footer/rightcloud-bw.webp"
+            src="/images/footer/rightcloud-color.webp"
             paintedSrc="/images/footer/rightcloud-color.webp?v=30"
             alt="Right Cloud Atmosphere"
             width={3312}
@@ -212,7 +242,7 @@ export default function Footer() {
       {/* ── Footer Content (Option 1: centered, elevated z-10 for zero overlap) ── */}
       <div className="max-w-xl mx-auto w-full px-5 sm:px-6 pb-6 relative z-10">
         {/* Big name */}
-        <div className="pb-4 sm:pb-6 text-center relative flex items-center justify-center gap-0">
+        <div className="pb-2 sm:pb-3 text-center relative flex items-center justify-center gap-0">
           {/* Left branch */}
           <img
             src="/images/HomeImages/branch.svg"
@@ -227,7 +257,7 @@ export default function Footer() {
             }}
           />
 
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center translate-y-2 sm:translate-y-3">
             <h2
               className="text-[clamp(2.5rem,7vw,5.5rem)] leading-none tracking-tight text-black select-none"
               aria-hidden="true"
@@ -235,12 +265,6 @@ export default function Footer() {
               <span style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.4em' }}>V</span>
               <span style={{ fontFamily: 'SatishSans, sans-serif', marginLeft: '6px' }}>arun</span>
             </h2>
-            <p
-              className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-gray-700 font-light"
-              style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
-            >
-              Product Designer
-            </p>
           </div>
 
           {/* Right branch — mirrored */}
@@ -259,40 +283,15 @@ export default function Footer() {
         </div>
 
         {/* Short divider line between Varun and links */}
-        <div className="w-36 sm:w-60 mx-auto border-t border-gray-200/80" />
+        <div className="w-36 sm:w-60 mx-auto border-t border-black/20" />
 
-        {/* Footer items: Socials only (LinkedIn, Behance, Dribbble, Mail copy) */}
-        <div className="py-5 sm:py-6 flex flex-col items-center gap-4 sm:gap-5 w-full">
+        {/* Footer items: LinkedIn, Behance, Dribbble, Book a Call, Mail + copy */}
+        <div className="pt-5 sm:pt-6 pb-4 sm:pb-5 flex flex-col items-center gap-4 sm:gap-5 w-full">
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-9 w-full">
             {socialLinks.map((l) => {
               const isHovered = hoveredLink === l.label
               return (
                 <div key={l.label} className="relative">
-                  {l.icon && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        bottom: '22px',
-                        left: '50%',
-                        transform: `translateX(-50%) rotate(${isHovered ? '12deg' : '-15deg'}) scale(${isHovered ? 1.05 : 0.1})`,
-                        opacity: isHovered ? 1 : 0,
-                        transition: 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease',
-                        pointerEvents: 'none',
-                        zIndex: 20,
-                      }}
-                    >
-                      <img
-                        src={l.icon}
-                        alt=""
-                        style={{
-                          width: '26px',
-                          height: '26px',
-                          maxWidth: 'none',
-                          display: 'block',
-                        }}
-                      />
-                    </div>
-                  )}
                   <a
                     href={l.href}
                     target="_blank"
@@ -302,7 +301,7 @@ export default function Footer() {
                     className="text-xs sm:text-sm font-light tracking-wide leading-tight transition-colors duration-200 block py-0.5"
                     style={{
                       fontFamily: 'FunnelDisplay, sans-serif',
-                      color: isHovered ? l.color : '#374151',
+                      color: isHovered ? '#0a0a0a' : '#4b5563',
                     }}
                   >
                     {l.label}
@@ -311,63 +310,66 @@ export default function Footer() {
               )
             })}
 
-            {/* Mail (click copies email to clipboard) */}
+            {/* Book a Call (naturally inline before Mail) */}
             <div className="relative">
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: '22px',
-                  left: '50%',
-                  transform: `translateX(-50%) rotate(${hoveredLink === 'Mail' ? '10deg' : '-15deg'}) scale(${hoveredLink === 'Mail' ? 1.05 : 0.1})`,
-                  opacity: hoveredLink === 'Mail' ? 1 : 0,
-                  transition: 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease',
-                  pointerEvents: 'none',
-                  zIndex: 20,
-                }}
-              >
-                <svg
-                  width="26"
-                  height="26"
-                  viewBox="0 0 28 28"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  style={{ display: 'block', filter: 'drop-shadow(0 3px 6px rgba(249,115,22,0.22))' }}
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="5" width="24" height="18" rx="5.5" fill="#f97316" />
-                  <path
-                    d="M5.5 9.2L12.7 14.3C13.48 14.85 14.52 14.85 15.3 14.3L22.5 9.2"
-                    stroke="#ffffff"
-                    strokeWidth="2.1"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  if (typeof navigator !== 'undefined' && navigator.clipboard) {
-                    navigator.clipboard.writeText(EMAIL_ADDRESS).catch(() => {})
-                  }
-                  setMailCopied(true)
-                  setTimeout(() => setMailCopied(false), 2000)
-                }}
-                onMouseEnter={() => setHoveredLink('Mail')}
+              <a
+                href={CAL_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => setHoveredLink('Book a Call')}
                 onMouseLeave={() => setHoveredLink(null)}
-                aria-label="Copy email address"
-                className="text-xs sm:text-sm font-light tracking-wide leading-tight transition-colors duration-200 block py-0.5 cursor-pointer"
+                className="text-xs sm:text-sm font-light tracking-wide leading-tight transition-colors duration-200 block py-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-orange-500 rounded-sm"
                 style={{
                   fontFamily: 'FunnelDisplay, sans-serif',
-                  color: mailCopied ? '#f97316' : hoveredLink === 'Mail' ? '#f97316' : '#374151',
+                  color: hoveredLink === 'Book a Call' ? '#0a0a0a' : '#4b5563',
                 }}
               >
-                {mailCopied ? 'Copied!' : 'Mail'}
+                Book a Call
+              </a>
+            </div>
+
+            {/* Mail (mailto hyperlink + independent copy icon button) */}
+            <div className="relative flex items-center gap-0.5">
+              <a
+                href={`mailto:${EMAIL_ADDRESS}`}
+                onMouseEnter={() => setHoveredLink('Mail')}
+                onMouseLeave={() => setHoveredLink(null)}
+                title={`Email ${EMAIL_ADDRESS}`}
+                className="text-xs sm:text-sm font-light tracking-wide leading-tight transition-colors duration-200 block py-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-orange-500 rounded-sm"
+                style={{
+                  fontFamily: 'FunnelDisplay, sans-serif',
+                  color: hoveredLink === 'Mail' ? '#0a0a0a' : '#4b5563',
+                }}
+              >
+                Mail
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                onMouseEnter={() => setHoveredLink('Copy')}
+                onMouseLeave={() => setHoveredLink(null)}
+                title={mailCopied ? 'Copied!' : 'Copy email'}
+                aria-label={mailCopied ? 'Copied!' : 'Copy email'}
+                className="inline-flex items-center justify-center w-5 h-5 rounded-sm transition-colors duration-150 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-orange-500"
+                style={{
+                  color: mailCopied ? '#16a34a' : hoveredLink === 'Copy' ? '#0a0a0a' : '#4b5563',
+                }}
+              >
+                {mailCopied ? (
+                  <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2.5 7.2l3 3 6-6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ) : (
+                  <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <rect x="4.8" y="4.8" width="7" height="7" rx="1.2" stroke="currentColor" strokeWidth="1.2" />
+                    <path d="M9 4.8V3.2a1.2 1.2 0 0 0-1.2-1.2H3.2A1.2 1.2 0 0 0 2 3.2v4.6A1.2 1.2 0 0 0 3.2 9h1.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                  </svg>
+                )}
               </button>
             </div>
           </div>
 
-          {/* Logo + Copyright centered below the 4 columns */}
+          {/* Logo + Copyright centered below */}
           <div className="pt-2 flex items-center justify-center gap-2.5 text-center">
             <Image
               src="/images/common/vg-outline.svg"

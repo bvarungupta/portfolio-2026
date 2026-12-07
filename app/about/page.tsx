@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import FavoritesShelf from "./FavoritesShelf";
 import AboutHeroV1 from "./AboutHeroV1";
 import AboutHeroV2 from "./AboutHeroV2";
+import AboutCloudAtmosphere from "./AboutCloudAtmosphere";
 import { motion, useMotionValue, useSpring, useTransform, MotionValue } from "framer-motion";
 import { rise } from "cube-motion";
 import { Reveal, Morph } from "cube-motion/react";
@@ -178,17 +179,22 @@ export default function About() {
   };
 
   return (
-    <div className="bg-white min-h-screen pt-14 sm:pt-16 pb-12" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
-      {/* 
-        ── About Page Hero ──────────────────────────────────────────────
-        Hero V2 is active below (interactive fanned-out photograph gallery + editorial story).
-        Hero V1 is preserved completely in AboutHeroV1.tsx for instant comparison or reversion:
-        To revert to Hero V1, comment out <AboutHeroV2 /> and uncomment <div className="max-w-3xl mx-auto px-6 md:px-10"><AboutHeroV1 /></div>.
-      */}
-      <AboutHeroV2 />
-      {/* <div className="max-w-3xl mx-auto px-6 md:px-10"><AboutHeroV1 /></div> */}
+    <div className="bg-white min-h-screen pb-12 overflow-x-clip" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+      {/* Top Cloud Atmosphere spanning from page top through "Also Here", fading smoothly into #ffffff */}
+      <div className="relative pt-14 sm:pt-16">
+        <AboutCloudAtmosphere />
 
-      <div className="max-w-3xl mx-auto px-6 md:px-10">
+        <div className="relative z-10">
+          {/* 
+            ── About Page Hero ──────────────────────────────────────────────
+            Hero V2 is active below (interactive fanned-out photograph gallery + editorial story).
+            Hero V1 is preserved completely in AboutHeroV1.tsx for instant comparison or reversion:
+            To revert to Hero V1, comment out <AboutHeroV2 /> and uncomment <div className="max-w-3xl mx-auto px-6 md:px-10"><AboutHeroV1 /></div>.
+          */}
+          <AboutHeroV2 />
+          {/* <div className="max-w-3xl mx-auto px-6 md:px-10"><AboutHeroV1 /></div> */}
+
+          <div className="max-w-3xl mx-auto px-6 md:px-10">
         {/* ── Experience timeline ──────────────────────────────── */}
         {false && (
           <div className="mb-20">
@@ -368,7 +374,11 @@ export default function About() {
             })}
           </Reveal>
         </div>
+          </div>
+        </div>
+      </div>
 
+      <div className="max-w-3xl mx-auto px-6 md:px-10">
         {/* ── Toolkit ──────────────────────────────────────────── */}
         <div className="mb-20">
           <Reveal as="div" className="text-center mb-10">
