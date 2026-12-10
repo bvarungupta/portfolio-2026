@@ -257,7 +257,7 @@ export default function Footer() {
             }}
           />
 
-          <div className="flex flex-col items-center translate-y-2 sm:translate-y-3">
+          <div className="flex flex-col items-center translate-y-4 sm:translate-y-5">
             <h2
               className="text-[clamp(2.5rem,7vw,5.5rem)] leading-none tracking-tight text-black select-none"
               aria-hidden="true"
