@@ -282,54 +282,54 @@ export default function Footer() {
           />
         </div>
 
-        {/* Short divider line between Varun and links */}
-        <div className="w-36 sm:w-60 mx-auto border-t border-black/20" />
-
-        {/* Footer items: LinkedIn, Behance, Dribbble, Book a Call, Mail + copy */}
-        <div className="pt-5 sm:pt-6 pb-4 sm:pb-5 flex flex-col items-center gap-4 sm:gap-5 w-full">
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-9 w-full">
-            {socialLinks.map((l) => {
-              const isHovered = hoveredLink === l.label
-              return (
-                <div key={l.label} className="relative">
-                  <a
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => setHoveredLink(l.label)}
-                    onMouseLeave={() => setHoveredLink(null)}
-                    className="text-xs sm:text-sm font-light tracking-wide leading-tight transition-colors duration-200 block py-0.5"
-                    style={{
-                      fontFamily: 'FunnelDisplay, sans-serif',
-                      color: isHovered ? '#0a0a0a' : '#4b5563',
-                    }}
-                  >
-                    {l.label}
-                  </a>
-                </div>
-              )
-            })}
-
-            {/* Book a Call (naturally inline before Mail) */}
-            <div className="relative">
-              <a
-                href={CAL_BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onMouseEnter={() => setHoveredLink('Book a Call')}
-                onMouseLeave={() => setHoveredLink(null)}
-                className="text-xs sm:text-sm font-light tracking-wide leading-tight transition-colors duration-200 block py-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-orange-500 rounded-sm"
-                style={{
-                  fontFamily: 'FunnelDisplay, sans-serif',
-                  color: hoveredLink === 'Book a Call' ? '#0a0a0a' : '#4b5563',
-                }}
-              >
-                Book a Call
-              </a>
+        {/* Footer items: LinkedIn, Behance, Dribbble, Book a Call, Mail + copy (2 rows on mobile, 1 row on desktop) */}
+        <div className="pt-4 sm:pt-6 pb-4 sm:pb-5 flex flex-col items-center gap-5 w-full">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-9 w-full">
+            <div className="flex items-center justify-center gap-7 sm:gap-9">
+              {socialLinks.map((l) => {
+                const isHovered = hoveredLink === l.label
+                return (
+                  <div key={l.label} className="relative">
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => setHoveredLink(l.label)}
+                      onMouseLeave={() => setHoveredLink(null)}
+                      className="text-xs sm:text-sm font-light tracking-wide leading-tight transition-colors duration-200 block py-0.5"
+                      style={{
+                        fontFamily: 'FunnelDisplay, sans-serif',
+                        color: isHovered ? '#0a0a0a' : '#4b5563',
+                      }}
+                    >
+                      {l.label}
+                    </a>
+                  </div>
+                )
+              })}
             </div>
 
-            {/* Mail (mailto hyperlink + independent copy icon button) */}
-            <div className="relative flex items-center gap-0.5">
+            <div className="flex items-center justify-center gap-7 sm:gap-9">
+              {/* Book a Call (naturally inline before Mail) */}
+              <div className="relative">
+                <a
+                  href={CAL_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => setHoveredLink('Book a Call')}
+                  onMouseLeave={() => setHoveredLink(null)}
+                  className="text-xs sm:text-sm font-light tracking-wide leading-tight transition-colors duration-200 block py-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-orange-500 rounded-sm"
+                  style={{
+                    fontFamily: 'FunnelDisplay, sans-serif',
+                    color: hoveredLink === 'Book a Call' ? '#0a0a0a' : '#4b5563',
+                  }}
+                >
+                  Book a Call
+                </a>
+              </div>
+
+              {/* Mail (mailto hyperlink + independent copy icon button) */}
+              <div className="relative flex items-center gap-0.5">
               <a
                 href={`mailto:${EMAIL_ADDRESS}`}
                 onMouseEnter={() => setHoveredLink('Mail')}
@@ -366,6 +366,7 @@ export default function Footer() {
                   </svg>
                 )}
               </button>
+              </div>
             </div>
           </div>
 
