@@ -45,6 +45,21 @@ function InlineSticker({
   alignBottom?: boolean;
   imgClass?: string;
 }) {
+  const [peeled, setPeeled] = useState(false);
+  const peelTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (peelTimerRef.current) window.clearTimeout(peelTimerRef.current);
+    };
+  }, []);
+
+  const triggerTapPeel = () => {
+    setPeeled(true);
+    if (peelTimerRef.current) window.clearTimeout(peelTimerRef.current);
+    peelTimerRef.current = window.setTimeout(() => setPeeled(false), 650);
+  };
+
   const marginClass = beforePunctuation
     ? "ml-1.5 mr-0.5"
     : "mx-1 sm:mx-1.5";
@@ -56,7 +71,8 @@ function InlineSticker({
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex ${alignBottom ? "items-end" : "items-center"} justify-center align-middle ${marginClass} relative select-none pointer-events-none shrink-0 ${rotate} ${extraClass}`}
+      onClick={triggerTapPeel}
+      className={`group/sticker inline-flex ${alignBottom ? "items-end" : "items-center"} justify-center align-middle ${marginClass} relative select-none pointer-events-auto cursor-pointer shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${peeled ? "!rotate-0 scale-[1.28] -translate-y-0.5 z-20" : `${rotate} hover:!rotate-0 hover:scale-[1.28] hover:-translate-y-0.5 hover:z-20 active:scale-[1.14]`} ${extraClass}`}
       style={{
         width: `${scaledSlotW}px`,
         height: `${fixedSlotH}px`,
@@ -71,7 +87,7 @@ function InlineSticker({
         loading="eager"
         decoding="async"
         draggable={false}
-        className={`max-w-none block ${imgClass}`}
+        className={`max-w-none block transition-[filter] duration-300 ease-out ${peeled ? "drop-shadow-[0_6px_12px_rgba(17,24,39,0.22)]" : "group-hover/sticker:drop-shadow-[0_6px_12px_rgba(17,24,39,0.22)]"} ${imgClass}`}
         style={{
           width: `${scaledImgW}px`,
           height: `${scaledImgH}px`,
