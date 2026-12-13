@@ -86,17 +86,27 @@ const works = [
 ]
 
 // Corner plus marker
-const Plus = ({ h, v = 'bottom' }: { h: 'left' | 'right'; v?: 'top' | 'bottom' }) => (
+const Plus = ({
+  h,
+  v = 'bottom',
+  active = false,
+  accent,
+}: {
+  h: 'left' | 'right'
+  v?: 'top' | 'bottom'
+  active?: boolean
+  accent?: string
+}) => (
   <span
-    className="absolute select-none pointer-events-none"
+    className="absolute select-none pointer-events-none transition-all duration-300 ease-out"
     style={{
       [h]: 0,
       [v]: 0,
-      transform: `translate(${h === 'left' ? '-50%' : '50%'}, ${v === 'top' ? '-50%' : '50%'})`,
+      transform: `translate(${h === 'left' ? '-50%' : '50%'}, ${v === 'top' ? '-50%' : '50%'}) rotate(${active ? '45deg' : '0deg'})`,
       fontFamily: 'monospace',
       fontSize: '13px',
       lineHeight: 1,
-      color: '#9ca3af',
+      color: active ? (accent ?? '#111827') : '#9ca3af',
       zIndex: 10,
     }}
   >+</span>
@@ -324,13 +334,18 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
           <div
             key={work.num}
             data-work-card
-            className="relative border border-gray-200 grid grid-cols-1 md:grid-cols-2"
+            onMouseEnter={() => setHoveredCta(work.num)}
+            onMouseLeave={() => setHoveredCta(null)}
+            className="relative border grid grid-cols-1 md:grid-cols-2 transition-colors duration-300 ease-out"
+            style={{
+              borderColor: hoveredCta === work.num ? work.accent : '#e5e7eb',
+            }}
           >
             {/* Corner plus markers */}
-            <Plus h="left"  v="top" />
-            <Plus h="right" v="top" />
-            <Plus h="left"  v="bottom" />
-            <Plus h="right" v="bottom" />
+            <Plus h="left"  v="top"    active={hoveredCta === work.num} accent={work.accent} />
+            <Plus h="right" v="top"    active={hoveredCta === work.num} accent={work.accent} />
+            <Plus h="left"  v="bottom" active={hoveredCta === work.num} accent={work.accent} />
+            <Plus h="right" v="bottom" active={hoveredCta === work.num} accent={work.accent} />
 
             {/* Info — left on desktop, below image on mobile */}
             <div className="p-6 md:p-10 flex flex-col justify-between order-2 md:order-1">
@@ -360,8 +375,6 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
                   <Link
                     href={work.href}
                     onClick={(e) => handleWorkNavigate(e, work, e.currentTarget)}
-                    onMouseEnter={() => setHoveredCta(work.num)}
-                    onMouseLeave={() => setHoveredCta(null)}
                     className="px-4 py-2 border text-xs shrink-0 flex items-center gap-2 transition-all duration-200"
                     style={{
                       fontFamily: 'FunnelDisplay, sans-serif',
@@ -385,7 +398,6 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
             <Link
               href={work.href ?? '#'}
               data-card-image
-              data-cursor="view"
               onClick={(e) => handleWorkNavigate(e, work, e.currentTarget)}
               className="relative overflow-hidden order-1 md:order-2 aspect-square block bg-gray-100"
             >

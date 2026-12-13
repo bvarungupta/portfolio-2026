@@ -6,7 +6,7 @@ import { CloudShader } from "@/components/ui/cloud-shader";
 /**
  * Art-directed atmospheric cloud backdrop for the site footer.
  * Matches the Hero's Sunlit Cerulean palette on the homepage (/)
- * and the About page's Warm Golden Hour palette on /about.
+ * and uses the Warm Orange palette on /about.
  */
 export default function FooterCloudAtmosphere() {
   const pathname = usePathname();

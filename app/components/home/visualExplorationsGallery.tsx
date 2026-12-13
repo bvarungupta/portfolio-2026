@@ -1,6 +1,11 @@
 "use client"
 
+import { useEffect, useRef } from "react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import StackSpread, { type StackSpreadCard } from "@/components/effects/stack-spread"
+
+gsap.registerPlugin(ScrollTrigger)
 
 const SCALE: Partial<Record<number, number>> = {
   1: 0.9,
@@ -106,6 +111,60 @@ const explorationCards: StackSpreadCard[] = [
 ]
 
 export default function VisualExplorationsGallery() {
+  const headerRef = useRef<HTMLDivElement>(null)
+  const visualEl = useRef<HTMLHeadingElement>(null)
+  const explorationsEl = useRef<HTMLHeadingElement>(null)
+  const lineEl = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const header = headerRef.current
+    const visual = visualEl.current
+    const explorations = explorationsEl.current
+    const line = lineEl.current
+    if (!header || !visual || !explorations || !line) return
+
+    let tl: gsap.core.Timeline
+    let cancelled = false
+
+    const setup = () => {
+      if (cancelled) return
+      const cRect = header.getBoundingClientRect()
+      const vRect = visual.getBoundingClientRect()
+      const eRect = explorations.getBoundingClientRect()
+
+      const paddingX = parseFloat(window.getComputedStyle(header).paddingLeft)
+      const contentLeft = cRect.left + paddingX
+      const contentRight = cRect.right - paddingX
+
+      const visualFinalX = contentLeft - vRect.left
+      const explorationsFinalX = contentRight - eRect.width - eRect.left
+
+      gsap.set(line, { scaleX: 0, transformOrigin: "center center", opacity: 0 })
+
+      tl = gsap.timeline({
+        defaults: { duration: 1.1, ease: "power3.inOut" },
+        scrollTrigger: {
+          trigger: header,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      })
+
+      tl.to(visual, { x: visualFinalX }, 0)
+        .to(line, { scaleX: 1, opacity: 1, ease: "power2.inOut" }, 0)
+        .to(explorations, { x: explorationsFinalX }, 0)
+
+      ScrollTrigger.refresh()
+    }
+
+    document.fonts.ready.then(() => requestAnimationFrame(setup))
+
+    return () => {
+      cancelled = true
+      tl?.kill()
+    }
+  }, [])
+
   return (
     <div
       id="visual-explorations"
@@ -113,14 +172,18 @@ export default function VisualExplorationsGallery() {
       className="mt-20 md:mt-28"
     >
       {/* ── Section header ──────────────────────────────────────── */}
-      <div className="px-6 md:px-10 pb-8 md:pb-12 overflow-hidden">
+      <div ref={headerRef} className="px-6 md:px-10 pb-8 md:pb-12 overflow-hidden">
         <div className="relative">
           <div
-            className="absolute inset-x-0 border-t border-gray-300 hidden md:block"
+            ref={lineEl}
+            className="absolute inset-x-0 border-t border-gray-300"
             style={{ top: "50%" }}
           />
           <div className="relative flex items-baseline justify-center gap-2">
-            <h2 className="relative bg-white pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap">
+            <h2
+              ref={visualEl}
+              className="relative bg-white pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
+            >
               <span
                 style={{
                   fontFamily: "VarunCapsSans, sans-serif",
@@ -133,7 +196,10 @@ export default function VisualExplorationsGallery() {
                 isual
               </span>
             </h2>
-            <h2 className="relative bg-white pl-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap">
+            <h2
+              ref={explorationsEl}
+              className="relative bg-white pl-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
+            >
               <span
                 style={{
                   fontFamily: "VarunCapsSans, sans-serif",

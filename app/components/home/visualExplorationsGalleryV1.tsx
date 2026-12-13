@@ -295,8 +295,10 @@ export default function VisualExplorationsGalleryV1() {
     if (!header || !visual || !explorations || !line) return
 
     let tl: gsap.core.Timeline
+    let cancelled = false
 
     const setupHeader = () => {
+      if (cancelled) return
       const cRect = header.getBoundingClientRect()
       const vRect = visual.getBoundingClientRect()
       const eRect = explorations.getBoundingClientRect()
@@ -322,11 +324,14 @@ export default function VisualExplorationsGalleryV1() {
       tl.to(visual, { x: visualFinalX }, 0)
         .to(line, { scaleX: 1, opacity: 1, ease: 'power2.inOut' }, 0)
         .to(explorations, { x: explorationsFinalX }, 0)
+
+      ScrollTrigger.refresh()
     }
 
     document.fonts.ready.then(() => requestAnimationFrame(setupHeader))
 
     return () => {
+      cancelled = true
       tl?.kill()
     }
   }, [])
@@ -457,7 +462,7 @@ export default function VisualExplorationsGalleryV1() {
       {/* ── Section header ──────────────────────────────────────── */}
       <div ref={headerRef} className="px-6 md:px-10 pb-8 md:pb-12 overflow-hidden">
         <div className="relative">
-          <div ref={lineEl} className="absolute inset-x-0 border-t border-gray-300 hidden md:block" style={{ top: '50%' }} />
+          <div ref={lineEl} className="absolute inset-x-0 border-t border-gray-300" style={{ top: '50%' }} />
           <div className="relative flex items-baseline justify-center gap-2">
             <h2 ref={visualEl} className="relative bg-white pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap">
               <span style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.5em' }}>V</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>isual</span>

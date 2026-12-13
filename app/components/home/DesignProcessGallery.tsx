@@ -1,9 +1,13 @@
 "use client"
 
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Reveal } from "cube-motion/react"
 import { Geist_Mono } from "next/font/google"
 import ProcessRevealFigure from "./ProcessRevealFigure"
+
+gsap.registerPlugin(ScrollTrigger)
 
 const geistMono = Geist_Mono({ subsets: ["latin"] })
 
@@ -103,21 +107,82 @@ function ProcessCard({ item }: { item: (typeof processSteps)[number] }) {
 }
 
 export default function DesignProcessGallery() {
+  const headerRef = useRef<HTMLDivElement>(null)
+  const designEl = useRef<HTMLHeadingElement>(null)
+  const processEl = useRef<HTMLHeadingElement>(null)
+  const lineEl = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const header = headerRef.current
+    const design = designEl.current
+    const proc = processEl.current
+    const line = lineEl.current
+    if (!header || !design || !proc || !line) return
+
+    let tl: gsap.core.Timeline
+    let cancelled = false
+
+    const setup = () => {
+      if (cancelled) return
+      const cRect = header.getBoundingClientRect()
+      const dRect = design.getBoundingClientRect()
+      const pRect = proc.getBoundingClientRect()
+
+      const paddingX = parseFloat(window.getComputedStyle(header).paddingLeft)
+      const contentLeft = cRect.left + paddingX
+      const contentRight = cRect.right - paddingX
+
+      const designFinalX = contentLeft - dRect.left
+      const processFinalX = contentRight - pRect.width - pRect.left
+
+      gsap.set(line, { scaleX: 0, transformOrigin: "center center", opacity: 0 })
+
+      tl = gsap.timeline({
+        defaults: { duration: 1.1, ease: "power3.inOut" },
+        scrollTrigger: {
+          trigger: header,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      })
+
+      tl.to(design, { x: designFinalX }, 0)
+        .to(line, { scaleX: 1, opacity: 1, ease: "power2.inOut" }, 0)
+        .to(proc, { x: processFinalX }, 0)
+
+      ScrollTrigger.refresh()
+    }
+
+    document.fonts.ready.then(() => requestAnimationFrame(setup))
+
+    return () => {
+      cancelled = true
+      tl?.kill()
+    }
+  }, [])
+
   return (
     <div className="mt-20 md:mt-28">
       {/* ── Section Header ── */}
-      <div className="px-6 md:px-10 pb-8 md:pb-12 overflow-hidden">
+      <div ref={headerRef} className="px-6 md:px-10 pb-8 md:pb-12 overflow-hidden">
         <div className="relative">
           <div
+            ref={lineEl}
             className="absolute inset-x-0 border-t border-gray-300"
             style={{ top: "50%" }}
           />
-          <div className="relative flex items-baseline justify-between">
-            <h2 className="relative bg-white pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap">
+          <div className="relative flex items-baseline justify-center gap-2">
+            <h2
+              ref={designEl}
+              className="relative bg-white pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
+            >
               <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.5em" }}>D</span>
               <span style={{ fontFamily: "SatishSans, sans-serif" }}>esign</span>
             </h2>
-            <h2 className="relative bg-white pl-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap">
+            <h2
+              ref={processEl}
+              className="relative bg-white pl-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
+            >
               <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.5em" }}>P</span>
               <span style={{ fontFamily: "SatishSans, sans-serif" }}>rocess</span>
             </h2>
