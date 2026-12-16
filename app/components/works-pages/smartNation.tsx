@@ -343,7 +343,7 @@ const SmartNation = () => {
         {/* ── Project Header ─────────────────────────────────────────── */}
         <div className="relative overflow-visible flex items-center justify-between px-6 md:px-10 py-4 border-b border-gray-200 bg-white">
           <Image src="/images/WorkImages/smartNationImages/sn-header-logo.png" alt="Smart Nation" width={48} height={48} className="w-10 h-10 md:w-12 md:h-12 object-contain" />
-          <h1 className="text-2xl md:text-4xl font-light tracking-tight" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+          <h1 className="text-2xl md:text-4xl font-light tracking-tight" style={{ fontFamily: 'HWCigars, sans-serif' }}>
             Smart Nation
           </h1>
           <Image src="/images/common/vg-outline.svg" alt="Product Design Work" width={40} height={40} className="w-8 h-8 md:w-10 md:h-10 object-contain opacity-20" />
@@ -391,7 +391,7 @@ const SmartNation = () => {
           {/* Brief heading — full width */}
           <div className="px-6 md:px-10 pt-8 md:pt-10 pb-4">
             <p className="text-[11px] uppercase tracking-widest text-gray-400 mb-4" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>The Brief</p>
-            <h2 className="text-3xl md:text-4xl font-light leading-tight text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+            <h2 className="text-3xl md:text-4xl font-light leading-tight text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>
               Your entire home, automated. Every switch controlled from one app.
             </h2>
           </div>
@@ -446,7 +446,7 @@ const SmartNation = () => {
                 <p
                   className="text-5xl font-light mb-3"
                   style={{
-                    fontFamily: 'SatishSans, sans-serif',
+                    fontFamily: 'HWCigars, sans-serif',
                     color: isHovered ? '#5583fe' : '#000000',
                     transition: 'color 0.3s ease',
                   }}
@@ -475,7 +475,7 @@ const SmartNation = () => {
         {/* ── 01 · App Experience ────────────────────────────────────── */}
         <div id="sn-01" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 flex items-baseline gap-4">
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Control, Simplified</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>Control, Simplified</h2>
             <Plus h="left" />
             <Plus h="right" />
           </div>
@@ -499,7 +499,7 @@ const SmartNation = () => {
         {/* ── 02 · Device Provisioning ───────────────────────────────── */}
         <div id="sn-02" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 flex items-baseline gap-4">
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Hardware in Hand, Online in Minutes</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>Hardware in Hand, Online in Minutes</h2>
             <Plus h="left" />
             <Plus h="right" />
           </div>
@@ -640,7 +640,7 @@ const SmartNation = () => {
         {/* ── 03 · Adding an Appliance ───────────────────────────────── */}
         <div id="sn-03" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 flex items-baseline gap-4">
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Switchboard to Dashboard in Four Taps</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>Switchboard to Dashboard in Four Taps</h2>
             <Plus h="left" />
             <Plus h="right" />
           </div>
@@ -766,7 +766,7 @@ const SmartNation = () => {
         {/* ── 04 · Automation ────────────────────────────────────────── */}
         <div id="sn-04" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 flex items-baseline gap-4">
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Set It Once, Live Freely</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>Set It Once, Live Freely</h2>
             <Plus h="left" />
             <Plus h="right" />
           </div>
@@ -785,7 +785,7 @@ const SmartNation = () => {
         {/* ── 05 · Design System ─────────────────────────────────────── */}
         <div id="sn-05" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 flex items-baseline gap-4">
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Design System</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>Design System</h2>
             <Plus h="left" />
             <Plus h="right" />
           </div>
@@ -1145,7 +1145,7 @@ const SmartNation = () => {
         {/* ── Abhiyantrik · 01 · Landing Page ────────────────────────── */}
         <div id="aby-01" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 flex items-baseline gap-4">
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Landing Page</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>Landing Page</h2>
             <Plus h="left" /><Plus h="right" />
           </div>
 
@@ -1169,14 +1169,14 @@ const SmartNation = () => {
         {/* ── Abhiyantrik · 02 · Flow ─────────────────────────────────── */}
         <div id="aby-02" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 flex items-baseline gap-4">
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Flow</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>Flow</h2>
             <Plus h="left" /><Plus h="right" />
           </div>
           <div className="px-6 md:px-10 py-8 md:py-12">
             <div className="flex items-center justify-center mb-8">
               <Image src="/images/WorkImages/abhiyantrikImages/flow.png" alt="Development Flow" width={1400} height={600} className="w-full md:w-2/3 max-w-2xl h-auto mx-auto" />
             </div>
-            <h3 className="text-xl md:text-2xl font-light mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>From Concept to Deployment</h3>
+            <h3 className="text-xl md:text-2xl font-light mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>From Concept to Deployment</h3>
             <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
               Started with the idea of bringing an interactive product experience into the website itself, so users could feel the product before they buy. Concept got confirmed, then moved into full Figma design for the entire site. Created all 3D assets and visuals in Blender and Photoshop. Moved into development using Claude AI to vibe-code and complete the build, then deployed live.
             </p>
@@ -1187,7 +1187,7 @@ const SmartNation = () => {
         {/* ── Abhiyantrik · 03 · Interactive Product Experience ──────── */}
         <div id="aby-03" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 flex items-baseline gap-4">
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Interactive Product Experience</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>Interactive Product Experience</h2>
             <Plus h="left" /><Plus h="right" />
           </div>
           <div className="px-6 md:px-10 py-5 pb-10 md:pb-5">
@@ -1238,7 +1238,7 @@ const SmartNation = () => {
         {/* ── Abhiyantrik · 04 · 3D Product Mockups ──────────────────── */}
         <div id="aby-04" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 flex items-baseline gap-4">
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>3D Product Mockups</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>3D Product Mockups</h2>
             <Plus h="left" /><Plus h="right" />
           </div>
           <div className="flex flex-col">
@@ -1275,7 +1275,7 @@ const SmartNation = () => {
         {/* ── 07 · Packaging ─────────────────────────────────────────── */}
         <div id="sn-07" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 flex items-baseline gap-4">
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Packaging Design</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>Packaging Design</h2>
             <Plus h="left" />
             <Plus h="right" />
           </div>
@@ -1301,7 +1301,7 @@ const SmartNation = () => {
         <div id="sn-08" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 border-b border-gray-200 flex items-baseline gap-4">
             <span className="text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>08</span>
-            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Brochures & User Guides</h2>
+            <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>Brochures & User Guides</h2>
             <Plus h="left" />
             <Plus h="right" />
           </div>
@@ -1436,7 +1436,7 @@ const SmartNation = () => {
         <div>
           <p className="text-[10px] uppercase tracking-widest text-gray-600 mb-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Let's Work Together</p>
           <Image src="/images/common/vg-outline.svg" alt="Varun Gupta at work" width={56} height={56} className="w-12 h-12 mb-4" />
-          <h3 className="text-3xl md:text-4xl font-light text-gray-900 leading-snug" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+          <h3 className="text-3xl md:text-4xl font-light text-gray-900 leading-snug" style={{ fontFamily: 'HWCigars, sans-serif' }}>
             Great products happen<br />when the right people meet.
           </h3>
           <p className="text-sm text-gray-600 mt-3 max-w-md" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>

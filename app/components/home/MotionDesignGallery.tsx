@@ -1,221 +1,83 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useRef, useEffect } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { WarpCarousel, type WarpCard } from "@/components/ui/warp-carousel"
 
 gsap.registerPlugin(ScrollTrigger)
 
-interface MotionItem {
-  id: string
-  video: string
-}
-
-const UNIFORM_ASPECT_RATIO = "aspect-[4/3]"
-
-const motionItems: MotionItem[] = [
+const motionCards: WarpCard[] = [
   {
-    id: "glowing-text",
+    title: "Glowing\nText",
+    value: "01",
+    footer: "Motion Study",
     video: "/motion/glowing_text.mp4",
+    glow: "#62bce8",
   },
   {
-    id: "motion-cards",
+    title: "Motion\nCards",
+    value: "02",
+    footer: "Motion Study",
     video: "/motion/motion_cards.mp4",
+    glow: "#386bf6",
   },
   {
-    id: "card-flip",
+    title: "Card\nFlip",
+    value: "03",
+    footer: "Motion Study",
     video: "/motion/Card-Flip.mp4",
+    glow: "#d9a8ff",
   },
   {
-    id: "receipt",
+    title: "Receipt\nReveal",
+    value: "04",
+    footer: "Motion Study",
     video: "/motion/receipt_new.mp4",
+    glow: "#1f9e6f",
   },
   {
-    id: "system-1-1",
+    title: "System\nLoop",
+    value: "05",
+    footer: "Motion Study",
     video: "/motion/1-1.mp4",
+    glow: "#ff9f0a",
   },
   {
-    id: "product-4-3",
+    title: "Product\nReel",
+    value: "06",
+    footer: "Motion Study",
     video: "/motion/4-3.mp4",
+    glow: "#12b0e8",
+  },
+  {
+    title: "Blackice\nLogo",
+    value: "07",
+    footer: "Motion Study",
+    video: "/motion/blackicelogo.mp4",
+    glow: "#111827",
+  },
+  {
+    title: "Halftone\nMotion",
+    value: "08",
+    footer: "Motion Study",
+    video: "/motion/halftone.mp4",
+    glow: "#386bf6",
+  },
+  {
+    title: "Logo\nScene",
+    value: "09",
+    footer: "Motion Study",
+    video: "/motion/logoscene.mp4",
+    glow: "#ff9f0a",
   },
 ]
 
-function useInView(ref: React.RefObject<HTMLElement | null>, rootMargin = "400px") {
-  const [inView, setInView] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setInView(true)
-      return
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setInView(entry.isIntersecting)
-      },
-      { rootMargin }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [ref, rootMargin])
-  return inView
-}
-
-function TouchAutoCarousel({
-  items,
-  direction = "left",
-  speed = 0.6,
-  cardWidthClass = "w-[51vw] sm:w-[36vw]",
-  isActive = true,
-}: {
-  items: MotionItem[]
-  direction?: "left" | "right"
-  speed?: number
-  cardWidthClass?: string
-  isActive?: boolean
-}) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const isInteractingRef = useRef(false)
-  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
-
-  const quadItems = [...items, ...items, ...items, ...items]
-
-  // Play / pause videos only when active in viewport
-  useEffect(() => {
-    videoRefs.current.forEach((v) => {
-      if (!v) return
-      if (isActive) {
-        if (v.paused) v.play().catch(() => {})
-      } else {
-        if (!v.paused) v.pause()
-      }
-    })
-  }, [isActive])
-
-  useEffect(() => {
-    if (!isActive) return
-    const el = containerRef.current
-    if (!el) return
-
-    let animationFrameId: number
-
-    const tick = () => {
-      if (el && !isInteractingRef.current) {
-        const oneSetWidth = el.scrollWidth / 4
-        if (direction === "left") {
-          el.scrollLeft += speed
-          if (el.scrollLeft >= oneSetWidth * 2) {
-            el.scrollLeft -= oneSetWidth
-          }
-        } else {
-          el.scrollLeft -= speed
-          if (el.scrollLeft <= oneSetWidth) {
-            el.scrollLeft += oneSetWidth
-          }
-        }
-      }
-      animationFrameId = requestAnimationFrame(tick)
-    }
-
-    requestAnimationFrame(() => {
-      if (el) {
-        const oneSetWidth = el.scrollWidth / 4
-        if (direction === "right" && el.scrollLeft === 0) {
-          el.scrollLeft = oneSetWidth * 2
-        }
-      }
-    })
-
-    animationFrameId = requestAnimationFrame(tick)
-
-    return () => {
-      cancelAnimationFrame(animationFrameId)
-    }
-  }, [direction, speed, isActive])
-
-  const handleTouchStart = () => {
-    isInteractingRef.current = true
-    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current)
-  }
-
-  const handleTouchEnd = () => {
-    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current)
-    resumeTimerRef.current = setTimeout(() => {
-      isInteractingRef.current = false
-    }, 1200)
-  }
-
-  return (
-    <div
-      ref={containerRef}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      onTouchCancel={handleTouchEnd}
-      onMouseDown={handleTouchStart}
-      onMouseUp={handleTouchEnd}
-      className="flex gap-2 py-1 overflow-x-auto no-scrollbar select-none touch-pan-x"
-      style={{
-        WebkitOverflowScrolling: "touch",
-      }}
-    >
-      {quadItems.map((item, idx) => (
-        <div
-          key={`tc-${direction}-${item.id}-${idx}`}
-          className={`relative ${cardWidthClass} shrink-0 rounded-none border-0 overflow-hidden bg-white ${UNIFORM_ASPECT_RATIO}`}
-        >
-          <video
-            ref={(el) => {
-              videoRefs.current[idx] = el
-            }}
-            src={item.video}
-            autoPlay={isActive}
-            loop
-            muted
-            playsInline
-            preload={isActive ? "metadata" : "none"}
-            className="w-full h-full object-cover pointer-events-none select-none bg-white"
-          />
-        </div>
-      ))}
-    </div>
-  )
-}
-
 export default function MotionDesignGallery() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const isSectionVisible = useInView(sectionRef, "350px")
-
   const headerRef = useRef<HTMLDivElement>(null)
   const motionEl = useRef<HTMLHeadingElement>(null)
   const designEl = useRef<HTMLHeadingElement>(null)
   const lineEl = useRef<HTMLDivElement>(null)
-
-  const [hoveredId, setHoveredId] = useState<string | null>(null)
-  const videoRefs = useRef<{ [key: string]: HTMLVideoElement | null }>({})
-
-  useEffect(() => {
-    if (!isSectionVisible) {
-      Object.values(videoRefs.current).forEach((v) => {
-        if (v && !v.paused) v.pause()
-      })
-      return
-    }
-
-    motionItems.forEach((item) => {
-      const videoEl = videoRefs.current[item.id]
-      if (!videoEl) return
-
-      if (hoveredId === null || hoveredId === item.id) {
-        if (videoEl.paused) {
-          videoEl.play().catch(() => {})
-        }
-      } else {
-        if (!videoEl.paused) {
-          videoEl.pause()
-        }
-      }
-    })
-  }, [hoveredId, isSectionVisible])
 
   useEffect(() => {
     const header = headerRef.current
@@ -262,9 +124,9 @@ export default function MotionDesignGallery() {
   }, [])
 
   return (
-    <div ref={sectionRef} className="mt-20 md:mt-28">
+    <div className="mt-20 md:mt-28">
       {/* Section Header matching other sections */}
-      <div ref={headerRef} className="px-6 md:px-10 pb-8 md:pb-12 overflow-hidden">
+      <div ref={headerRef} className="px-6 md:px-10 pb-6 md:pb-12 overflow-hidden">
         <div className="relative">
           <div
             ref={lineEl}
@@ -276,15 +138,15 @@ export default function MotionDesignGallery() {
               ref={motionEl}
               className="relative bg-white pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
             >
-              <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.5em" }}>M</span>
-              <span style={{ fontFamily: "SatishSans, sans-serif" }}>otion</span>
+              <span style={{ fontFamily: "ImperialScript, sans-serif", fontSize: "1.5em" }}>M</span>
+              <span style={{ fontFamily: "HWCigars, sans-serif" }}>otion</span>
             </h2>
             <h2
               ref={designEl}
               className="relative bg-white pl-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
             >
-              <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.5em" }}>D</span>
-              <span style={{ fontFamily: "SatishSans, sans-serif" }}>esign</span>
+              <span style={{ fontFamily: "ImperialScript, sans-serif", fontSize: "1.5em" }}>D</span>
+              <span style={{ fontFamily: "HWCigars, sans-serif" }}>esign</span>
             </h2>
           </div>
         </div>
@@ -296,70 +158,20 @@ export default function MotionDesignGallery() {
         </p>
       </div>
 
-      {/* ── Mobile View: Touch-Slideable + Auto-Moving Carousel (md:hidden) ── */}
-      <div className="relative block md:hidden mt-4 overflow-hidden -mx-6 select-none">
-        <style>{`
-          .no-scrollbar::-webkit-scrollbar { display: none; }
-          .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        `}</style>
-
-        {/* Row 1 Auto Moving Left + Touch Slideable */}
-        <TouchAutoCarousel
-          items={motionItems.slice(0, 3)}
-          direction="left"
-          speed={0.6}
-          cardWidthClass="w-[51vw] sm:w-[36vw]"
-          isActive={isSectionVisible}
+      {/* 3D Warp Carousel edge-to-edge without card flipping */}
+      <div className="relative w-screen left-1/2 -translate-x-1/2 mt-0 md:mt-2 h-[185px] sm:h-[275px] md:h-[420px]">
+        <WarpCarousel
+          cards={motionCards}
+          background="#ffffff"
+          showGlow={false}
+          autoplay={true}
+          pauseOnHover={true}
+          interval={4.5}
+          step={1}
+          warp={0.9}
+          ariaLabel="Motion design showcase"
+          style={{ minHeight: 185 }}
         />
-
-        {/* Row 2 Auto Moving Right + Touch Slideable */}
-        <div className="mt-2">
-          <TouchAutoCarousel
-            items={motionItems.slice(3, 6)}
-            direction="right"
-            speed={0.6}
-            cardWidthClass="w-[51vw] sm:w-[36vw]"
-            isActive={isSectionVisible}
-          />
-        </div>
-      </div>
-
-      {/* ── Desktop View: Interactive 2x3 Grid with Hover Scale & Video Pause (hidden md:grid) ── */}
-      <div 
-        className="hidden md:grid md:grid-cols-3 gap-3 -mx-12 lg:-mx-20 px-4 mt-6"
-        onMouseLeave={() => setHoveredId(null)}
-      >
-        {motionItems.map((item) => {
-          const isHovered = hoveredId === item.id
-          const isOtherHovered = hoveredId !== null && !isHovered
-
-          return (
-            <div
-              key={item.id}
-              onMouseEnter={() => setHoveredId(item.id)}
-              className={`relative rounded-none border-0 overflow-hidden bg-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${UNIFORM_ASPECT_RATIO} ${
-                isHovered
-                  ? "scale-[1.12] md:scale-[1.15] z-30 shadow-2xl opacity-100"
-                  : isOtherHovered
-                  ? "scale-[0.96] z-0 opacity-40 grayscale-[15%]"
-                  : "scale-100 z-10 opacity-100 shadow-none"
-              }`}
-            >
-              <video
-                ref={(el) => {
-                  videoRefs.current[item.id] = el
-                }}
-                src={item.video}
-                autoPlay={isSectionVisible}
-                loop
-                muted
-                playsInline
-                preload={isSectionVisible ? "metadata" : "none"}
-                className="w-full h-full object-cover pointer-events-none select-none bg-white transition-opacity duration-300"
-              />
-            </div>
-          )
-        })}
       </div>
     </div>
   )

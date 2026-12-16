@@ -120,7 +120,7 @@ export default function AboutHeroV1() {
         >
           <p
             className="text-2xl md:text-3xl leading-snug text-gray-800 mb-6"
-            style={{ fontFamily: "SatishSans, serif", fontWeight: 400 }}
+            style={{ fontFamily: "HWCigars, serif", fontWeight: 400 }}
           >
             I'm a Product Designer who takes full ownership of the work,
             the thinking, the decisions, and the execution.

@@ -519,12 +519,12 @@ function WelcomeHero() {
             </p>
             <h1 className="flex w-full flex-wrap justify-center gap-x-3 gap-y-1 text-center text-5xl leading-none tracking-tight text-white sm:text-6xl">
               <span data-shove className="inline-block will-change-transform">
-                <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.45em" }}>V</span>
-                <span style={{ fontFamily: "SatishSans, sans-serif", marginLeft: "4px" }}>arun's</span>
+                <span style={{ fontFamily: "ImperialScript, sans-serif", fontSize: "1.45em" }}>V</span>
+                <span style={{ fontFamily: "HWCigars, sans-serif", marginLeft: "4px" }}>arun's</span>
               </span>
               <span data-shove className="inline-block will-change-transform">
-                <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.45em" }}>W</span>
-                <span style={{ fontFamily: "SatishSans, sans-serif", marginLeft: "4px" }}>orld</span>
+                <span style={{ fontFamily: "ImperialScript, sans-serif", fontSize: "1.45em" }}>W</span>
+                <span style={{ fontFamily: "HWCigars, sans-serif", marginLeft: "4px" }}>orld</span>
               </span>
             </h1>
             <p className="max-w-md text-sm leading-relaxed text-white/45 sm:text-base" style={{ fontFamily: "FunnelDisplay, sans-serif", fontWeight: 300 }}>

@@ -277,13 +277,13 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
               ref={selectedEl}
               className="relative pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
             >
-              <span style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.5em' }}>S</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>elected</span>
+              <span style={{ fontFamily: 'ImperialScript, sans-serif', fontSize: '1.5em' }}>S</span><span style={{ fontFamily: 'HWCigars, sans-serif' }}>elected</span>
             </h2>
             <h2
               ref={worksEl}
               className="relative pl-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
             >
-              <span style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.5em' }}>W</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>orks</span>
+              <span style={{ fontFamily: 'ImperialScript, sans-serif', fontSize: '1.5em' }}>W</span><span style={{ fontFamily: 'HWCigars, sans-serif' }}>orks</span>
             </h2>
           </div>
         </div>
@@ -352,7 +352,7 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
               <div>
                 <h3
                   className="text-2xl md:text-3xl font-light text-black mb-4"
-                  style={{ fontFamily: 'SatishSans, sans-serif' }}
+                  style={{ fontFamily: 'HWCigars, sans-serif' }}
                 >
                   {work.title}
                 </h3>

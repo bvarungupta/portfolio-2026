@@ -8,16 +8,25 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Work | Case Studies by Varun Gupta",
     description: "Explore product design case studies by Varun Gupta — brand identity, SaaS product design, and design systems for early-stage startups.",
-    url: "https://varungupta-eta.vercel.app/work",
+    url: "https://bvarungupta.com/work",
     type: "website",
+    images: [
+      {
+        url: "/OG3.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Varun Gupta — Product Designer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Work | Case Studies by Varun Gupta",
     description: "Explore product design case studies by Varun Gupta.",
+    images: ["/OG3.jpg"],
   },
   alternates: {
-    canonical: "https://varungupta-eta.vercel.app/work",
+    canonical: "https://bvarungupta.com/work",
   },
 }
 

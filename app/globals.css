@@ -47,16 +47,20 @@
 }
 
 @font-face {
-  font-family: 'SatishSans';
-  src: url('/fonts/satish-font/Satish-sans.woff2') format('woff2');
+  font-family: 'HWCigars';
+  src:
+    url('/fonts/hw-cigars/HWCigars-Regular.woff2') format('woff2'),
+    url('/fonts/hw-cigars/HWCigars-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'VarunCapsSans';
-  src: url('/fonts/satish-font/satish-caps-sans.woff2') format('woff2');
+  font-family: 'ImperialScript';
+  src:
+    url('/fonts/imperial-script/ImperialScript-Regular.woff2') format('woff2'),
+    url('/fonts/imperial-script/ImperialScript-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;

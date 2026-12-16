@@ -465,10 +465,10 @@ export default function VisualExplorationsGalleryV1() {
           <div ref={lineEl} className="absolute inset-x-0 border-t border-gray-300" style={{ top: '50%' }} />
           <div className="relative flex items-baseline justify-center gap-2">
             <h2 ref={visualEl} className="relative bg-white pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap">
-              <span style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.5em' }}>V</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>isual</span>
+              <span style={{ fontFamily: 'ImperialScript, sans-serif', fontSize: '1.5em' }}>V</span><span style={{ fontFamily: 'HWCigars, sans-serif' }}>isual</span>
             </h2>
             <h2 ref={explorationsEl} className="relative bg-white pl-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap">
-              <span style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.5em' }}>E</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>xplorations</span>
+              <span style={{ fontFamily: 'ImperialScript, sans-serif', fontSize: '1.5em' }}>E</span><span style={{ fontFamily: 'HWCigars, sans-serif' }}>xplorations</span>
             </h2>
           </div>
         </div>
@@ -574,7 +574,7 @@ export default function VisualExplorationsGalleryV1() {
             </div>
             <h4
               className="text-2xl md:text-3xl font-light tracking-wide text-black mt-6"
-              style={{ fontFamily: 'SatishSans, sans-serif', textTransform: 'none', letterSpacing: '0.02em' }}
+              style={{ fontFamily: 'HWCigars, sans-serif', textTransform: 'none', letterSpacing: '0.02em' }}
             >
               {selectedProject.name}
             </h4>

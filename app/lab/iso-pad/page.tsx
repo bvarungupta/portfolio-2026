@@ -1479,15 +1479,15 @@ export default function IsoStudioPage() {
           <div className="col-span-2 md:col-span-1 order-3 md:order-2 flex items-center justify-center text-center">
             <h1
               className={`text-2xl sm:text-[32px] font-light leading-none tracking-tight select-none ${T.titleText}`}
-              style={{ fontFamily: 'SatishSans, sans-serif', letterSpacing: '-0.015em' }}
+              style={{ fontFamily: 'HWCigars, sans-serif', letterSpacing: '-0.015em' }}
             >
               <span
-                style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.38em', lineHeight: 0.9 }}
+                style={{ fontFamily: 'ImperialScript, sans-serif', fontSize: '1.38em', lineHeight: 0.9 }}
               >
                 I
               </span>
               <span style={{ marginLeft: '1px' }}>so</span>{' '}
-              <span style={{ fontFamily: 'SatishSans, sans-serif' }}>Studio</span>
+              <span style={{ fontFamily: 'HWCigars, sans-serif' }}>Studio</span>
             </h1>
           </div>
 

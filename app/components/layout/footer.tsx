@@ -247,13 +247,10 @@ export default function Footer() {
           <img
             src="/images/HomeImages/branch.svg"
             aria-hidden="true"
-            className="hidden sm:block shrink-0 pointer-events-none select-none"
+            className="block shrink-0 pointer-events-none select-none h-[84px] sm:h-[140px] w-auto -mr-4 sm:-mr-6"
             style={{
-              height: '140px',
-              width: 'auto',
               transform: 'rotate(90deg)',
               filter: 'brightness(0) opacity(0.18)',
-              marginRight: '-24px',
             }}
           />
 
@@ -262,8 +259,8 @@ export default function Footer() {
               className="text-[clamp(2.5rem,7vw,5.5rem)] leading-none tracking-tight text-black select-none"
               aria-hidden="true"
             >
-              <span style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.4em' }}>V</span>
-              <span style={{ fontFamily: 'SatishSans, sans-serif', marginLeft: '6px' }}>arun</span>
+              <span style={{ fontFamily: 'ImperialScript, sans-serif', fontSize: '1.4em' }}>V</span>
+              <span style={{ fontFamily: 'HWCigars, sans-serif', marginLeft: '6px' }}>arun</span>
             </h2>
           </div>
 
@@ -271,13 +268,10 @@ export default function Footer() {
           <img
             src="/images/HomeImages/branch.svg"
             aria-hidden="true"
-            className="hidden sm:block shrink-0 pointer-events-none select-none"
+            className="block shrink-0 pointer-events-none select-none h-[84px] sm:h-[140px] w-auto -ml-4 sm:-ml-6"
             style={{
-              height: '140px',
-              width: 'auto',
               transform: 'rotate(90deg) scaleX(-1)',
               filter: 'brightness(0) opacity(0.18)',
-              marginLeft: '-24px',
             }}
           />
         </div>

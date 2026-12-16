@@ -85,7 +85,7 @@ export default function MoreWorks({ current }: { current: string }) {
     <div className="mt-16 max-w-5xl mx-auto">
       <h2
         className="text-2xl md:text-3xl text-gray-900 mb-6 px-6 md:px-10"
-        style={{ fontFamily: 'SatishSans, sans-serif', fontWeight: 'normal' }}
+        style={{ fontFamily: 'HWCigars, sans-serif', fontWeight: 'normal' }}
       >
         More Works
       </h2>
@@ -116,7 +116,7 @@ export default function MoreWorks({ current }: { current: string }) {
             <div className="pt-2">
               <p
                 className="text-sm text-gray-900 font-light leading-snug"
-                style={{ fontFamily: 'SatishSans, sans-serif' }}
+                style={{ fontFamily: 'HWCigars, sans-serif' }}
               >
                 {work.title}
               </p>

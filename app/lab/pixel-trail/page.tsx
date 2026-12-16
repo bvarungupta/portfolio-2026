@@ -78,7 +78,7 @@ export default function PixelTrailPlayground() {
             </svg>
             Back to Lab
           </Link>
-          <h1 className="text-4xl md:text-5xl font-light tracking-tight mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+          <h1 className="text-4xl md:text-5xl font-light tracking-tight mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
             Pixel Trail Cursor
           </h1>
           <p className="text-gray-500 max-w-xl text-lg leading-relaxed">

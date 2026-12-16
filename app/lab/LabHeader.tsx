@@ -48,11 +48,11 @@ export default function LabHeader({
       <span ref={leftLineRef} style={{ flex: 1, height: '1px', background: '#d1d5db', display: 'block' }} />
       <h1
         className="text-2xl md:text-3xl font-light text-black"
-        style={{ fontFamily: 'SatishSans, sans-serif', flexShrink: 0 }}
+        style={{ fontFamily: 'HWCigars, sans-serif', flexShrink: 0 }}
       >
-        <span style={{ fontFamily: 'VarunCapsSans, sans-serif', fontSize: '1.5em' }}>{firstLetter}</span>
+        <span style={{ fontFamily: 'ImperialScript, sans-serif', fontSize: '1.5em' }}>{firstLetter}</span>
         <span style={{ marginLeft: restOfFirstWord ? '2px' : '0px' }}>{restOfFirstWord}</span>{' '}
-        <span style={{ fontFamily: 'SatishSans, sans-serif' }}>{secondWord}</span>
+        <span style={{ fontFamily: 'HWCigars, sans-serif' }}>{secondWord}</span>
       </h1>
       <span ref={rightLineRef} style={{ flex: 1, height: '1px', background: '#d1d5db', display: 'block' }} />
       <img ref={rightIconRef} src="/images/HomeImages/HandC.svg" alt="" style={{ height: '28px', objectFit: 'contain', flexShrink: 0 }} />

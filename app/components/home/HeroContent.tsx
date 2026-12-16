@@ -169,12 +169,12 @@ export default function HeroContent() {
         className="text-4xl md:text-5xl tracking-tight text-black"
       >
         <span data-hero-word style={{ opacity: 0 }}>
-          <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.5em" }}>V</span>
-          <span style={{ fontFamily: "SatishSans, sans-serif", marginLeft: "4px" }}>arun</span>
+          <span style={{ fontFamily: "ImperialScript, sans-serif", fontSize: "1.5em" }}>V</span>
+          <span style={{ fontFamily: "HWCigars, sans-serif", marginLeft: "4px" }}>arun</span>
         </span>{" "}
         <span data-hero-word style={{ opacity: 0 }}>
-          <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.5em" }}>G</span>
-          <span style={{ fontFamily: "SatishSans, sans-serif", marginLeft: "4px" }}>upta</span>
+          <span style={{ fontFamily: "ImperialScript, sans-serif", fontSize: "1.5em" }}>G</span>
+          <span style={{ fontFamily: "HWCigars, sans-serif", marginLeft: "4px" }}>upta</span>
         </span>
       </h1>
       <p

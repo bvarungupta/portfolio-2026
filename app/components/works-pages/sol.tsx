@@ -45,7 +45,7 @@ const SectionLabel = ({ children }: { children: React.ReactNode }) => (
 );
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-2xl md:text-3xl font-light leading-snug text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+  <h2 className="text-2xl md:text-3xl font-light leading-snug text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
     {children}
   </h2>
 );
@@ -354,7 +354,7 @@ export default function Sol() {
               className="w-full h-full object-contain"
             />
           </div>
-          <h1 className="text-2xl md:text-4xl font-light tracking-tight" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+          <h1 className="text-2xl md:text-4xl font-light tracking-tight" style={{ fontFamily: 'HWCigars, sans-serif' }}>
             Sol
           </h1>
           <Image src="/images/common/vg-outline.svg" alt="Product Design Work" width={40} height={40} className="w-8 h-8 md:w-10 md:h-10 object-contain opacity-20" />
@@ -447,14 +447,14 @@ export default function Sol() {
                   <p
                     className="text-5xl font-light mb-3"
                     style={{
-                      fontFamily: 'SatishSans, sans-serif',
+                      fontFamily: 'HWCigars, sans-serif',
                       color: isHovered ? ACCENT : '#000000',
                       transition: 'color 0.3s ease',
                     }}
                   >
                     {s.value}
                   </p>
-                  <p className="text-sm text-gray-700 leading-snug mb-1" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm text-gray-700 leading-snug mb-1" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     {s.label}
                   </p>
                   <p className="text-xs text-gray-400 leading-relaxed max-w-[260px]" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -484,25 +484,25 @@ export default function Sol() {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
               <div>
-                <h4 className="text-base font-semibold text-black mb-1.5" style={{ fontFamily: 'SatishSans, sans-serif' }}>"I don't know what to do today."</h4>
+                <h4 className="text-base font-semibold text-black mb-1.5" style={{ fontFamily: 'HWCigars, sans-serif' }}>"I don't know what to do today."</h4>
                 <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                   Too much data, no clear starting point. Users open the app and feel overwhelmed before they have even started.
                 </p>
               </div>
               <div>
-                <h4 className="text-base font-semibold text-black mb-1.5" style={{ fontFamily: 'SatishSans, sans-serif' }}>"I don't know when to do it."</h4>
+                <h4 className="text-base font-semibold text-black mb-1.5" style={{ fontFamily: 'HWCigars, sans-serif' }}>"I don't know when to do it."</h4>
                 <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                   Timing matters as much as the activity itself. A workout at the wrong time in your recovery cycle does more harm than good. No app was telling users this.
                 </p>
               </div>
               <div>
-                <h4 className="text-base font-semibold text-black mb-1.5" style={{ fontFamily: 'SatishSans, sans-serif' }}>"I don't know how hard to push."</h4>
+                <h4 className="text-base font-semibold text-black mb-1.5" style={{ fontFamily: 'HWCigars, sans-serif' }}>"I don't know how hard to push."</h4>
                 <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                   Effort without context is guesswork. Users were either under-training out of caution or over-training out of ambition, with nothing to guide the middle ground.
                 </p>
               </div>
               <div>
-                <h4 className="text-base font-semibold text-black mb-1.5" style={{ fontFamily: 'SatishSans, sans-serif' }}>"I don't know if I'm pacing well over time."</h4>
+                <h4 className="text-base font-semibold text-black mb-1.5" style={{ fontFamily: 'HWCigars, sans-serif' }}>"I don't know if I'm pacing well over time."</h4>
                 <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                   Progress is invisible when you are only looking at today. Users had no way to understand whether their patterns over weeks were moving in the right direction.
                 </p>
@@ -534,14 +534,14 @@ export default function Sol() {
               Before any wireframe or visual decision, the work started with building a genuine understanding of the problem space. Health and fitness is a domain where bad design does not just frustrate users — it creates anxiety, compulsive behaviour, and eventually disengagement. Getting the approach wrong had real consequences.
             </p>
 
-            <h3 className="text-xl font-light text-black mt-8 mb-6 border-b border-gray-100 pb-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+            <h3 className="text-xl font-light text-black mt-8 mb-6 border-b border-gray-100 pb-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>
               The process followed three phases, each informing the next.
             </h3>
 
             <div className="space-y-8">
               {/* Phase 1 */}
               <div>
-                <h4 className="text-lg font-medium text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>1. Building domain knowledge</h4>
+                <h4 className="text-lg font-medium text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>1. Building domain knowledge</h4>
                 <p className="text-sm text-gray-500 leading-relaxed mb-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                   The first step was reading. Articles on wearable technology, biometric tracking, and how health apps process body data. The goal was not to become an expert but to understand what was actually being measured, what the data meant, and where the gaps between raw signal and human understanding were widest.
                 </p>
@@ -552,7 +552,7 @@ export default function Sol() {
 
               {/* Phase 2 */}
               <div>
-                <h4 className="text-lg font-medium text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>2. Identifying constraints early</h4>
+                <h4 className="text-lg font-medium text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>2. Identifying constraints early</h4>
                 <p className="text-sm text-gray-500 leading-relaxed mb-4" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                   Rather than jumping to solutions, the next step was mapping what could go wrong. Four constraints were identified before a single screen was designed:
                 </p>
@@ -577,13 +577,13 @@ export default function Sol() {
               {/* Phase 3 */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-gray-100">
                 <div>
-                  <h4 className="text-lg font-medium text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>3. Competitive landscape</h4>
+                  <h4 className="text-lg font-medium text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>3. Competitive landscape</h4>
                   <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                     Apple Health, Whoop, and Oura were benchmarked to understand where the category was strong and where it fell short. The pattern was consistent across all three — they excelled at data collection and struggled at guidance. They told users what their body had done. None of them told users what to do next. That gap was exactly where Sol was designed to live.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-lg font-medium text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>4. Ideation and direction</h4>
+                  <h4 className="text-lg font-medium text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>4. Ideation and direction</h4>
                   <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                     With research locked, ideation focused on one question: what does a health app look like when it leads with rhythm instead of scores? The answer shaped everything — the home screen, the daily state model, the way analytics were visualised, and how the Dynamic Island integration was approached. Every screen had to feel like guidance, not reporting.
                   </p>
@@ -605,7 +605,7 @@ export default function Sol() {
 
             {/* Sub-section 1: Wearables and health apps */}
             <div className="mb-10">
-              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Building an understanding of wearable and health apps
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -626,7 +626,7 @@ export default function Sol() {
 
             {/* Sub-section 2: Constraints identified early */}
             <div className="mb-10 pt-6 border-t border-gray-100">
-              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Constraints identified early
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -641,7 +641,7 @@ export default function Sol() {
                   { title: "Guidance needs timing, not frequency", text: "One well-timed nudge is worth more than ten generic reminders. The when matters as much as the what." }
                 ].map((item, idx) => (
                   <div key={idx} className="p-4 border border-gray-100 bg-gray-50/50 flex flex-col gap-1.5">
-                    <h4 className="text-sm font-semibold text-black flex items-center gap-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                    <h4 className="text-sm font-semibold text-black flex items-center gap-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                       <span className="font-mono" style={{ color: ACCENT }}>+</span> {item.title}
                     </h4>
                     <p className="text-sm text-gray-500 leading-relaxed pl-4" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -664,7 +664,7 @@ export default function Sol() {
 
             {/* Sub-section 3: What people actually struggle with */}
             <div className="mb-10 pt-6 border-t border-gray-100">
-              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 What people actually struggle with
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -679,8 +679,8 @@ export default function Sol() {
                   "I don't know if I'm pacing well over time."
                 ].map((q, idx) => (
                   <div key={idx} className="p-4 border border-gray-100 bg-gray-50/50 flex gap-3 items-center">
-                    <span className="text-sm font-semibold" style={{ fontFamily: 'SatishSans, sans-serif', color: ACCENT }}>0{idx + 1}</span>
-                    <p className="text-sm text-gray-800 font-medium" style={{ fontFamily: 'SatishSans, sans-serif' }}>"{q}"</p>
+                    <span className="text-sm font-semibold" style={{ fontFamily: 'HWCigars, sans-serif', color: ACCENT }}>0{idx + 1}</span>
+                    <p className="text-sm text-gray-800 font-medium" style={{ fontFamily: 'HWCigars, sans-serif' }}>"{q}"</p>
                   </div>
                 ))}
               </div>
@@ -692,7 +692,7 @@ export default function Sol() {
 
             {/* Sub-section 4: Bodies operate in rhythms, not scores */}
             <div className="mb-10 pt-6 border-t border-gray-100">
-              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Bodies operate in rhythms, not scores
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -713,7 +713,7 @@ export default function Sol() {
 
             {/* Sub-section 5: Metrics that can be tracked with proficiency */}
             <div className="pt-6 border-t border-gray-100">
-              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Metrics that can be tracked with proficiency
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -738,7 +738,7 @@ export default function Sol() {
               <span className="text-[10px] uppercase tracking-widest mb-2 block" style={{ fontFamily: 'FunnelDisplay, sans-serif', color: '#9ca3af' }}>
                 Competitive Landscape
               </span>
-              <h3 className="text-xl md:text-2xl font-light text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 How Sol sits against the market.
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -750,16 +750,16 @@ export default function Sol() {
                 <table className="w-full border-collapse text-left">
                   <thead>
                     <tr className="bg-gray-50 border-b border-gray-200">
-                      <th className="py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider w-1/4" style={{ fontFamily: 'SatishSans, sans-serif' }}>Dimension</th>
-                      <th className="py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider w-1/4" style={{ fontFamily: 'SatishSans, sans-serif' }}>WHOOP</th>
-                      <th className="py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider w-1/4" style={{ fontFamily: 'SatishSans, sans-serif' }}>Apple Health</th>
-                      <th className="py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider w-1/4" style={{ fontFamily: 'SatishSans, sans-serif' }}>Oura Ring</th>
+                      <th className="py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider w-1/4" style={{ fontFamily: 'HWCigars, sans-serif' }}>Dimension</th>
+                      <th className="py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider w-1/4" style={{ fontFamily: 'HWCigars, sans-serif' }}>WHOOP</th>
+                      <th className="py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider w-1/4" style={{ fontFamily: 'HWCigars, sans-serif' }}>Apple Health</th>
+                      <th className="py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider w-1/4" style={{ fontFamily: 'HWCigars, sans-serif' }}>Oura Ring</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-200">
                     {COMPARISON_DATA.map((row, idx) => (
                       <tr key={idx} className="hover:bg-gray-50/50 transition-colors">
-                        <td className="py-4 px-4 font-semibold text-gray-900 text-xs" style={{ fontFamily: 'SatishSans, sans-serif' }}>{row.dimension}</td>
+                        <td className="py-4 px-4 font-semibold text-gray-900 text-xs" style={{ fontFamily: 'HWCigars, sans-serif' }}>{row.dimension}</td>
                         <td className="py-4 px-4 text-xs text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{row.whoop}</td>
                         <td className="py-4 px-4 text-xs text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{row.apple}</td>
                         <td className="py-4 px-4 text-xs text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{row.oura}</td>
@@ -793,7 +793,7 @@ export default function Sol() {
                           <span
                             className="text-sm font-semibold transition-colors duration-300"
                             style={{
-                              fontFamily: 'SatishSans, sans-serif',
+                              fontFamily: 'HWCigars, sans-serif',
                               color: isOpen ? '#000000' : '#374151'
                             }}
                           >
@@ -888,7 +888,7 @@ export default function Sol() {
               <span className="text-[10px] uppercase tracking-widest mb-2 block" style={{ fontFamily: 'FunnelDisplay, sans-serif', color: '#9ca3af' }}>
                 Strategic Position
               </span>
-              <h3 className="text-xl md:text-2xl font-light text-black mb-8" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-8" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Where Sol takes the lead.
               </h3>
 
@@ -918,7 +918,7 @@ export default function Sol() {
                         0{idx + 1}
                       </span>
                       <div className="space-y-1">
-                        <h4 className="text-sm font-semibold text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                        <h4 className="text-sm font-semibold text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                           {item.title}
                         </h4>
                         <p className="text-xs text-gray-500 leading-relaxed font-light" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -970,7 +970,7 @@ export default function Sol() {
 
             {/* The Core Idea */}
             <div className="mb-10">
-              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 The Core Idea
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-4" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -994,7 +994,7 @@ export default function Sol() {
 
             {/* Key Features Defined */}
             <div className="mb-10 pt-6 border-t border-gray-100">
-              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Key Features Defined
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -1017,7 +1017,7 @@ export default function Sol() {
                 ].map((feat, idx) => (
                   <div key={idx} className="p-5 border border-gray-100 bg-gray-50/30 flex flex-col gap-2">
                     <span className="text-xs font-mono font-bold text-[#FF9F0A]">0{idx + 1}</span>
-                    <h4 className="text-base font-semibold text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                    <h4 className="text-base font-semibold text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                       {feat.title}
                     </h4>
                     <p className="text-xs text-gray-500 leading-relaxed font-light" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -1030,7 +1030,7 @@ export default function Sol() {
 
             {/* Design Principles */}
             <div className="mb-10 pt-6 border-t border-gray-100">
-              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Design Principles
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -1058,7 +1058,7 @@ export default function Sol() {
                   <div key={idx} className="p-5 border border-gray-100 bg-gray-50/20 flex gap-4">
                     <span className="text-sm font-semibold font-mono text-[#FF9F0A] shrink-0">0{idx + 1}</span>
                     <div className="space-y-1">
-                      <h4 className="text-sm font-semibold text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                      <h4 className="text-sm font-semibold text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                         {princ.title}
                       </h4>
                       <p className="text-xs text-gray-500 leading-relaxed font-light" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -1072,7 +1072,7 @@ export default function Sol() {
 
             {/* Assumptions */}
             <div className="pt-6 border-t border-gray-100">
-              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl font-light text-black mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Assumptions
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
@@ -1119,7 +1119,7 @@ export default function Sol() {
                 "Why do I feel different than yesterday?"
               ].map((q, idx) => (
                 <div key={idx} className="p-4 border border-gray-100 bg-gray-50/50 flex items-center justify-center text-center rounded-lg">
-                  <p className="text-sm italic font-medium text-gray-800" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic font-medium text-gray-800" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     "{q}"
                   </p>
                 </div>
@@ -1194,7 +1194,7 @@ export default function Sol() {
 
             {/* Large Accent Statement */}
             <div className="my-8 pl-4 border-l-2 border-[#FF9F0A]">
-              <p className="text-base md:text-lg font-light text-black leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <p className="text-base md:text-lg font-light text-black leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 People don't wake up wanting more health data. They wake up wanting answers.
               </p>
             </div>
@@ -1208,7 +1208,7 @@ export default function Sol() {
                 "Am I making progress toward my goal?"
               ].map((q, idx) => (
                 <div key={idx} className="p-4 bg-gray-50/10 border border-gray-100 flex items-center justify-center text-center rounded-lg">
-                  <p className="text-xs italic text-gray-700 font-medium" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-xs italic text-gray-700 font-medium" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     "{q}"
                   </p>
                 </div>
@@ -1222,7 +1222,7 @@ export default function Sol() {
             {/* The Core Concept Callout */}
             <div className="my-8 p-6 bg-[#FF9F0A]/5 border border-[#FF9F0A]/10 text-center rounded-lg">
               <p className="text-xs uppercase tracking-widest text-gray-400 mb-1" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>The Core Concept</p>
-              <p className="text-xl md:text-2xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <p className="text-xl md:text-2xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Turn biometric data into personalized actions.
               </p>
             </div>
@@ -1278,7 +1278,7 @@ export default function Sol() {
 
             {/* Subsection 1: Onboarding */}
             <div id="sol-onboarding" className="mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Onboarding: Sol is not here to track you. It's here to guide you.
               </h3>
 
@@ -1297,7 +1297,7 @@ export default function Sol() {
 
                   {/* Visual Highlight statement */}
                   <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                    <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                    <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                       Users first define what they care about improving, whether that's increasing energy, building strength, improving sleep, or losing weight. This goal becomes the lens through which Sol interprets incoming data.
                     </p>
                   </div>
@@ -1333,7 +1333,7 @@ export default function Sol() {
 
             {/* Subsection 2: Plans */}
             <div id="sol-plans" className="pt-14 border-t border-gray-100 mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Plans: Organizing the experience around goals.
               </h3>
 
@@ -1351,7 +1351,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     They want more energy during the day. They want to build strength consistently. They want to lose weight without constantly questioning whether they're making progress.
                   </p>
                 </div>
@@ -1398,7 +1398,7 @@ export default function Sol() {
 
             {/* Subsection 3: App Structure */}
             <div id="sol-app-structure" className="pt-14 border-t border-gray-100 mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 App Structure: Focused Navigation
               </h3>
 
@@ -1415,7 +1415,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     The structure was intentionally built around four core areas: Home, Progress, Insights, and Plans. Each section serves a distinct purpose while contributing to a single goal of helping users understand and act on their body's patterns.
                   </p>
                 </div>
@@ -1450,7 +1450,7 @@ export default function Sol() {
                     <p className="text-[10px] uppercase tracking-widest text-[#FF9F0A] mb-1 font-semibold" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                       {item.label}
                     </p>
-                    <p className="text-xs italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                    <p className="text-xs italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                       "{item.q}"
                     </p>
                   </div>
@@ -1497,7 +1497,7 @@ export default function Sol() {
 
             {/* Subsection 4: Device Pairing */}
             <div id="sol-device-pairing" className="pt-14 border-t border-gray-100 mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Device Pairing: Connecting Capabilities
               </h3>
 
@@ -1511,7 +1511,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     In Sol, wearable devices are not the product. They are simply a source of signals that help the system understand the body. The experience was intentionally designed to feel lightweight and trustworthy, helping users understand why data is being collected rather than overwhelming them with technical details.
                   </p>
                 </div>
@@ -1543,7 +1543,7 @@ export default function Sol() {
 
             {/* Subsection 5: Home */}
             <div id="sol-home" className="pt-14 border-t border-gray-100 mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Home: Daily Orientation Layer
               </h3>
 
@@ -1557,7 +1557,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     This led to a deliberate decision to avoid treating Home as a dashboard.
                   </p>
                 </div>
@@ -1587,7 +1587,7 @@ export default function Sol() {
 
             {/* Subsection 6: Educational Content */}
             <div id="sol-edu-content" className="pt-14 border-t border-gray-100 mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Educational Content: Contextual Learning
               </h3>
 
@@ -1601,7 +1601,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     Rather than creating a separate content hub filled with articles and videos, I explored a more contextual approach.
                   </p>
                 </div>
@@ -1634,7 +1634,7 @@ export default function Sol() {
 
             {/* Subsection 7: Progress */}
             <div id="sol-progress" className="pt-14 border-t border-gray-100 mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Progress: Sustained Rhythms over Time
               </h3>
 
@@ -1648,7 +1648,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     The Progress experience was designed around a different question: "Is this plan working over time?"
                   </p>
                 </div>
@@ -1701,7 +1701,7 @@ export default function Sol() {
 
             {/* Subsection 8: Insights */}
             <div id="sol-insights" className="pt-14 border-t border-gray-100 mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Insights: Explaining the Data
               </h3>
 
@@ -1715,7 +1715,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     Insights was designed as an optional educational layer that helps users explore the reasoning behind recommendations without overwhelming them.
                   </p>
                 </div>
@@ -1753,7 +1753,7 @@ export default function Sol() {
 
             {/* Subsection 9: Sol AI */}
             <div id="sol-sol-ai" className="pt-14 border-t border-gray-100 mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Sol AI: Intelligence in the Background
               </h3>
 
@@ -1767,7 +1767,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     The system continuously evaluates trends, timing, recovery signals, and recent behavior to identify moments where guidance can genuinely influence decisions. Recommendations appear when context matters, not through constant notifications or interruptions.
                   </p>
                 </div>
@@ -1805,7 +1805,7 @@ export default function Sol() {
 
             {/* Subsection 10: Contextual Monetisation */}
             <div id="sol-monetisation" className="pt-14 border-t border-gray-100 mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Contextual Monetisation, Not Interruptions
               </h3>
 
@@ -1819,7 +1819,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     Sol+ is introduced only when users actively seek deeper understanding of their health patterns. Instead of interrupting workflows, premium features appear naturally within moments of curiosity and exploration.
                   </p>
                 </div>
@@ -1857,7 +1857,7 @@ export default function Sol() {
 
             {/* Subsection 11: Sensor Logging */}
             <div id="sol-sensor-logging" className="pt-14 border-t border-gray-100 mb-14">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Contextual Logging: Filling the Gaps
               </h3>
 
@@ -1871,7 +1871,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     Without context, data only tells part of the story.
                   </p>
                 </div>
@@ -1906,7 +1906,7 @@ export default function Sol() {
 
             {/* Subsection 12: Dynamic Island */}
             <div id="sol-dynamic-island" className="pt-14 border-t border-gray-100">
-              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+              <h3 className="text-xl md:text-2xl font-light text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                 Dynamic Island: Glanceable Actions
               </h3>
 
@@ -1920,7 +1920,7 @@ export default function Sol() {
 
                 {/* Highlight Statement */}
                 <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                  <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                     Whether highlighting an upcoming energy peak, elevated recovery levels, or a recommendation tied to a user's plan, these nudges extend the product beyond the application itself and into daily routines.
                   </p>
                 </div>
@@ -1996,7 +1996,7 @@ export default function Sol() {
 
               {/* Highlight Statement */}
               <div className="my-6 pl-4 border-l-2 border-[#FF9F0A]">
-                <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                <p className="text-sm italic text-gray-700 font-medium leading-relaxed" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                   What makes this particularly interesting is that the value doesn't come from collecting more data. It comes from building a deeper understanding of patterns. As the system learns how users respond to different behaviors, recommendations become increasingly personalized, shifting from reactive insights to proactive guidance.
                 </p>
               </div>
@@ -2010,7 +2010,7 @@ export default function Sol() {
 
               {/* Accent Conclusion Quote */}
               <div className="my-6 p-6 bg-[#FF9F0A]/5 border border-[#FF9F0A]/10 text-center rounded-lg">
-                <p className="text-xl md:text-2xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                <p className="text-xl md:text-2xl font-light text-black" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                   How might we design technology that helps people live healthier lives without demanding constant attention in return?
                 </p>
               </div>

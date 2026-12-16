@@ -186,13 +186,13 @@ export default function VisualExplorationsGallery() {
             >
               <span
                 style={{
-                  fontFamily: "VarunCapsSans, sans-serif",
+                  fontFamily: "ImperialScript, sans-serif",
                   fontSize: "1.5em",
                 }}
               >
                 V
               </span>
-              <span style={{ fontFamily: "SatishSans, sans-serif" }}>
+              <span style={{ fontFamily: "HWCigars, sans-serif" }}>
                 isual
               </span>
             </h2>
@@ -202,13 +202,13 @@ export default function VisualExplorationsGallery() {
             >
               <span
                 style={{
-                  fontFamily: "VarunCapsSans, sans-serif",
+                  fontFamily: "ImperialScript, sans-serif",
                   fontSize: "1.5em",
                 }}
               >
                 E
               </span>
-              <span style={{ fontFamily: "SatishSans, sans-serif" }}>
+              <span style={{ fontFamily: "HWCigars, sans-serif" }}>
                 xplorations
               </span>
             </h2>

@@ -449,10 +449,10 @@ function renderHeadingWord(word?: string, isMuted = false) {
   const rest = word.slice(1);
   return (
     <span className={`inline-flex items-baseline ${isMuted ? "opacity-60" : ""}`}>
-      <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.35em" }}>
+      <span style={{ fontFamily: "ImperialScript, sans-serif", fontSize: "1.35em" }}>
         {first}
       </span>
-      <span style={{ fontFamily: "SatishSans, sans-serif" }}>{rest}</span>
+      <span style={{ fontFamily: "HWCigars, sans-serif" }}>{rest}</span>
     </span>
   );
 }

@@ -57,7 +57,7 @@ const SectionLabel = ({ children }: { children: React.ReactNode }) => (
 );
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-2xl md:text-3xl font-light leading-snug text-black mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+  <h2 className="text-2xl md:text-3xl font-light leading-snug text-black mb-4" style={{ fontFamily: 'HWCigars, sans-serif' }}>
     {children}
   </h2>
 );
@@ -422,7 +422,7 @@ export default function JioGlasses() {
               className="w-full h-full object-contain"
             />
           </div>
-          <h1 className="text-2xl md:text-4xl font-light tracking-tight" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+          <h1 className="text-2xl md:text-4xl font-light tracking-tight" style={{ fontFamily: 'HWCigars, sans-serif' }}>
             Jio Tesseract
           </h1>
           <Image src="/images/common/vg-outline.svg" alt="Product Design Work" width={40} height={40} className="w-8 h-8 md:w-10 md:h-10 object-contain opacity-20" />
@@ -553,7 +553,7 @@ export default function JioGlasses() {
                   <div className="relative px-8 py-8 md:px-8 md:py-5">
                     <p
                       className="text-4xl md:text-3xl font-light mb-1 transition-colors duration-200"
-                      style={{ fontFamily: 'SatishSans, sans-serif', color: hovered ? ACCENT : '#111' }}
+                      style={{ fontFamily: 'HWCigars, sans-serif', color: hovered ? ACCENT : '#111' }}
                     >
                       {s.value}
                     </p>
@@ -600,7 +600,7 @@ export default function JioGlasses() {
                 ].map((item, i) => (
                   <div key={i} className="flex flex-col">
                     <span className="text-sm font-mono text-[#0066CC] mb-3">0{i + 1}.</span>
-                    <h4 className="text-sm font-medium text-gray-800 mb-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>{item.title}</h4>
+                    <h4 className="text-sm font-medium text-gray-800 mb-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>{item.title}</h4>
                     <p className="text-[12px] text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.desc}</p>
                   </div>
                 ))}
@@ -644,7 +644,7 @@ export default function JioGlasses() {
                 >
                   <div className="absolute top-0 right-0 w-24 h-24 bg-[#0066CC]/[0.01] rounded-full blur-2xl group-hover:bg-[#0066CC]/[0.04] transition-all duration-500 pointer-events-none" />
                   <p className="text-[10px] font-mono text-[#0066CC] mb-4">SEGMENT 0{i + 1}</p>
-                  <h3 className="text-lg font-light text-gray-800 mb-1" style={{ fontFamily: 'SatishSans, sans-serif' }}>{card.title}</h3>
+                  <h3 className="text-lg font-light text-gray-800 mb-1" style={{ fontFamily: 'HWCigars, sans-serif' }}>{card.title}</h3>
                   <h4 className="text-xs uppercase tracking-wider text-gray-400 mb-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{card.subtitle}</h4>
                   <p className="text-[12px] text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{card.desc}</p>
                 </div>
@@ -683,7 +683,7 @@ export default function JioGlasses() {
               ].map((obj, i) => (
                 <div key={i} className="px-6 py-8 hover:bg-gray-50/30 transition-colors duration-300">
                   <div className="text-2xl font-light font-mono text-[#0066CC] mb-4">{obj.num}</div>
-                  <h3 className="text-sm font-medium text-gray-800 mb-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>{obj.title}</h3>
+                  <h3 className="text-sm font-medium text-gray-800 mb-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>{obj.title}</h3>
                   <p className="text-xs text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{obj.desc}</p>
                 </div>
               ))}
@@ -735,7 +735,7 @@ export default function JioGlasses() {
                       <p
                         className={`text-sm font-medium leading-tight transition-colors duration-200 ${isActive ? 'text-white' : isHovered ? 'text-[#0066CC]' : 'text-gray-800'
                           }`}
-                        style={{ fontFamily: 'SatishSans, sans-serif' }}
+                        style={{ fontFamily: 'HWCigars, sans-serif' }}
                       >
                         {seg.title}
                       </p>
@@ -762,7 +762,7 @@ export default function JioGlasses() {
                       <span className="text-[9px] font-mono text-[#0066CC] uppercase tracking-widest block mb-2">
                         Persona 0{activePersona + 1} / 0{total} · {segments[activeSegment].title}
                       </span>
-                      <h4 className="text-xl md:text-2xl font-light text-gray-900 mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>
+                      <h4 className="text-xl md:text-2xl font-light text-gray-900 mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>
                         {pers.name}
                       </h4>
                       {/* Sub-line as marquee — never wraps on mobile */}
@@ -1067,7 +1067,7 @@ export default function JioGlasses() {
                     className="px-6 py-4"
                     style={{ background: 'white', borderBottom: '1px solid #E5E7EB' }}
                   >
-                    <p className="text-sm font-medium text-gray-900 leading-snug" style={{ fontFamily: 'SatishSans, sans-serif' }}>{current.name}</p>
+                    <p className="text-sm font-medium text-gray-900 leading-snug" style={{ fontFamily: 'HWCigars, sans-serif' }}>{current.name}</p>
                     <p className="text-[10px] text-gray-400 mt-0.5" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{current.age} · {current.profession}</p>
                   </div>
 
@@ -1270,7 +1270,7 @@ export default function JioGlasses() {
                 ].map((phase, i) => (
                   <div key={i} className="flex flex-col items-start">
                     <span className="text-[11px] font-mono text-[#0066CC] mb-1.5">0{i + 1}</span>
-                    <h4 className="text-sm font-medium text-gray-900 mb-1" style={{ fontFamily: 'SatishSans, sans-serif' }}>{phase.title}</h4>
+                    <h4 className="text-sm font-medium text-gray-900 mb-1" style={{ fontFamily: 'HWCigars, sans-serif' }}>{phase.title}</h4>
                     <p className="text-[12px] text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{phase.desc}</p>
                   </div>
                 ))}
@@ -1385,7 +1385,7 @@ export default function JioGlasses() {
                   ].map((item, i) => (
                     <div key={i} className="bg-white px-5 py-6">
                       <span className="text-[9px] font-mono text-[#0066CC] block mb-2 tracking-widest">0{i + 1}</span>
-                      <p className="text-sm font-medium text-gray-800 mb-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>{item.title}</p>
+                      <p className="text-sm font-medium text-gray-800 mb-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>{item.title}</p>
                       <p className="text-[11px] text-gray-400 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.desc}</p>
                     </div>
                   ))}
@@ -1411,7 +1411,7 @@ export default function JioGlasses() {
                   ].map((item, i) => (
                     <div key={i} className="bg-white px-5 py-6">
                       <span className="text-[9px] font-mono text-[#0066CC] block mb-2 tracking-widest">0{i + 1}</span>
-                      <p className="text-sm font-medium text-gray-800 mb-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>{item.title}</p>
+                      <p className="text-sm font-medium text-gray-800 mb-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>{item.title}</p>
                       <p className="text-[11px] text-gray-400 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.desc}</p>
                     </div>
                   ))}
@@ -1432,7 +1432,7 @@ export default function JioGlasses() {
                   ].map((item, i) => (
                     <div key={i} className="bg-white px-5 py-6">
                       <span className="text-[9px] font-mono text-[#0066CC] block mb-2 tracking-widest">0{i + 1}</span>
-                      <p className="text-sm font-medium text-gray-800 mb-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>{item.title}</p>
+                      <p className="text-sm font-medium text-gray-800 mb-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>{item.title}</p>
                       <p className="text-[11px] text-gray-400 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.desc}</p>
                     </div>
                   ))}
@@ -1511,7 +1511,7 @@ export default function JioGlasses() {
                   <div key={i} className="flex gap-6 items-start">
                     <span className="text-sm font-mono text-[#0066CC] shrink-0 mt-0.5" style={{ minWidth: '2rem' }}>0{i + 1}.</span>
                     <div>
-                      <h4 className="text-sm font-medium text-gray-900 mb-1" style={{ fontFamily: 'SatishSans, sans-serif' }}>{dir.title}</h4>
+                      <h4 className="text-sm font-medium text-gray-900 mb-1" style={{ fontFamily: 'HWCigars, sans-serif' }}>{dir.title}</h4>
                       <p className="text-[12px] text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{dir.desc}</p>
                     </div>
                   </div>
@@ -1620,7 +1620,7 @@ export default function JioGlasses() {
           <div className="relative overflow-visible px-6 md:px-10 py-10 border-t border-gray-200">
             <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Typography</p>
             <div className="max-w-2xl mb-10">
-              <h4 className="text-sm font-medium text-gray-900 mb-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>JioType</h4>
+              <h4 className="text-sm font-medium text-gray-900 mb-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>JioType</h4>
               <p className="text-[12px] text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                 The project was built entirely on JioType, Jio Tesseract&apos;s brand typeface. Every size, weight, and spacing decision was made to ensure the landing page felt cohesive with the wider Jio ecosystem while maintaining its own premium character. JioType brings a sense of familiarity to users already within the Jio world, while feeling refined enough to carry a hardware product at this level.
               </p>
@@ -1741,7 +1741,7 @@ export default function JioGlasses() {
                       className="w-full h-full object-cover transition-transform duration-300 hover:scale-115"
                     />
                   </div>
-                  <h4 className="text-sm font-medium text-gray-900 mb-2 md:mb-1 order-1 md:order-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>{char.title}</h4>
+                  <h4 className="text-sm font-medium text-gray-900 mb-2 md:mb-1 order-1 md:order-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>{char.title}</h4>
                   <p className="text-[12px] text-gray-500 leading-relaxed order-3 md:order-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{char.desc}</p>
                 </div>
               ))}
@@ -1772,7 +1772,7 @@ export default function JioGlasses() {
 
             {/* Role of Illustrations */}
             <div className="max-w-3xl mb-8">
-              <h4 className="text-sm font-medium text-gray-900 mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>Role of Illustrations</h4>
+              <h4 className="text-sm font-medium text-gray-900 mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>Role of Illustrations</h4>
               <p className="text-[12px] text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                 Illustrations play a vital role in building the JioGlass visual identity and communicating its values to the target audience.
               </p>
@@ -1807,7 +1807,7 @@ export default function JioGlasses() {
                       className="w-full h-full object-cover transition-transform duration-300 hover:scale-115"
                     />
                   </div>
-                  <h4 className="text-sm font-medium text-gray-900 mb-2 md:mb-1 order-1 md:order-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>{role.title}</h4>
+                  <h4 className="text-sm font-medium text-gray-900 mb-2 md:mb-1 order-1 md:order-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>{role.title}</h4>
                   <p className="text-[12px] text-gray-500 leading-relaxed order-3 md:order-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{role.desc}</p>
                 </div>
               ))}
@@ -1815,7 +1815,7 @@ export default function JioGlasses() {
 
             {/* The Jio Story */}
             <div className="max-w-3xl mb-8">
-              <h4 className="text-sm font-medium text-gray-900 mb-3" style={{ fontFamily: 'SatishSans, sans-serif' }}>The Jio Story</h4>
+              <h4 className="text-sm font-medium text-gray-900 mb-3" style={{ fontFamily: 'HWCigars, sans-serif' }}>The Jio Story</h4>
               <p className="text-[12px] text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                 Every illustration on the JioGlass landing page tells a story. The goal was to bring delight while conveying trust and brand recognition — not just decorating the page but actively moving the user toward a decision. Before any illustration was created, three questions were answered: who is the customer, what is the message, and what emotion should they feel.
               </p>
@@ -1848,7 +1848,7 @@ export default function JioGlasses() {
                       className="w-full h-full object-cover transition-transform duration-300 hover:scale-115"
                     />
                   </div>
-                  <h4 className="text-sm font-medium text-gray-900 mb-2 md:mb-1 order-1 md:order-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>{pill.title}</h4>
+                  <h4 className="text-sm font-medium text-gray-900 mb-2 md:mb-1 order-1 md:order-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>{pill.title}</h4>
                   <p className="text-[12px] text-gray-500 leading-relaxed order-3 md:order-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{pill.desc}</p>
                 </div>
               ))}
@@ -1943,7 +1943,7 @@ export default function JioGlasses() {
                 <div key={i} className="border-t border-gray-200/60 pt-12 first:border-t-0 first:pt-0">
                   <div className="max-w-3xl mb-8">
                     <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-2" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Component {i + 1}</p>
-                    <h4 className="text-sm font-medium text-gray-900 mb-2" style={{ fontFamily: 'SatishSans, sans-serif' }}>{c.name}</h4>
+                    <h4 className="text-sm font-medium text-gray-900 mb-2" style={{ fontFamily: 'HWCigars, sans-serif' }}>{c.name}</h4>
                     <p className="text-[12px] text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
                       {c.desc}
                     </p>
@@ -2029,7 +2029,7 @@ export default function JioGlasses() {
             </div>
 
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center pointer-events-none">
-              <p className="text-white text-xs tracking-wider font-semibold uppercase mb-1" style={{ fontFamily: 'SatishSans, sans-serif' }}>{zoomedImage.alt}</p>
+              <p className="text-white text-xs tracking-wider font-semibold uppercase mb-1" style={{ fontFamily: 'HWCigars, sans-serif' }}>{zoomedImage.alt}</p>
               <p className="text-white/40 text-[9px] uppercase tracking-widest" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Click anywhere to close</p>
             </div>
           </div>,

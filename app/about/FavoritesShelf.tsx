@@ -594,7 +594,7 @@ export default function FavoritesShelf() {
 
       <h2
         className="text-xl md:text-2xl text-gray-700 leading-snug mb-2 text-center"
-        style={{ fontFamily: "SatishSans, serif", fontWeight: 400 }}
+        style={{ fontFamily: "HWCigars, serif", fontWeight: 400 }}
       >
         A few of my favorite things
       </h2>

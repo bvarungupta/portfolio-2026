@@ -18,7 +18,7 @@ const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://bvarungupta.vercel.app'
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://bvarungupta.com'
   ),
   title: {
     default: "Varun Gupta — Product Designer",
@@ -39,18 +39,18 @@ export const metadata: Metadata = {
     "Product Design Portfolio",
     "bvarungupta",
   ],
-  authors: [{ name: "Varun Gupta", url: "https://bvarungupta.vercel.app" }],
+  authors: [{ name: "Varun Gupta", url: "https://bvarungupta.com" }],
   creator: "Varun Gupta",
   openGraph: {
     title: "Varun Gupta — Product Designer",
     description: "Varun Gupta is a product designer who designs brand, product, and systems for early-stage startups. From first brief to live product.",
-    url: "https://bvarungupta.vercel.app",
+    url: "https://bvarungupta.com",
     siteName: "Varun Gupta Portfolio",
     type: "website",
     locale: "en_IN",
     images: [
       {
-        url: "/OG3.png",
+        url: "/OG3.jpg",
         width: 1200,
         height: 630,
         alt: "Varun Gupta — Product Designer",
@@ -62,10 +62,10 @@ export const metadata: Metadata = {
     title: "Varun Gupta — Product Designer",
     description: "Varun Gupta is a product designer who designs brand, product, and systems for early-stage startups. From first brief to live product.",
     creator: "@bvarungupta",
-    images: ["/OG3.png"],
+    images: ["/OG3.jpg"],
   },
   alternates: {
-    canonical: "https://bvarungupta.vercel.app",
+    canonical: "https://bvarungupta.com",
   },
   robots: {
     index: true,
@@ -119,8 +119,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <head>
-        <link rel="preload" href="/fonts/satish-font/Satish-sans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/satish-font/satish-caps-sans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/hw-cigars/HWCigars-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/imperial-script/ImperialScript-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/FunnelDisplay/FunnelDisplay-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/images/common/vg26.svg" as="image" type="image/svg+xml" />
         <link rel="preload" href="/images/common/vg-outline.svg" as="image" type="image/svg+xml" />

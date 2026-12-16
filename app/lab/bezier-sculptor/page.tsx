@@ -567,7 +567,7 @@ export default function BezierSculptorPage() {
             </span>
             <h2
               className="text-3xl md:text-4xl font-light text-black tracking-tight mb-4"
-              style={{ fontFamily: 'SatishSans, sans-serif' }}
+              style={{ fontFamily: 'HWCigars, sans-serif' }}
             >
               What is Bezier Sculptor?
             </h2>
@@ -650,7 +650,7 @@ export default function BezierSculptorPage() {
             <div className="mb-6">
               <h2
                 className="text-2xl md:text-3xl font-light text-black tracking-tight mb-2"
-                style={{ fontFamily: 'SatishSans, sans-serif' }}
+                style={{ fontFamily: 'HWCigars, sans-serif' }}
               >
                 {level.name}
               </h2>
@@ -978,7 +978,7 @@ export default function BezierSculptorPage() {
             </span>
             <h2
               className="text-3xl md:text-4xl font-light text-black mb-3"
-              style={{ fontFamily: 'SatishSans, sans-serif' }}
+              style={{ fontFamily: 'HWCigars, sans-serif' }}
             >
               {getRank(overallScore).title}
             </h2>

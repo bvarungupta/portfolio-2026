@@ -176,15 +176,15 @@ export default function DesignProcessGallery() {
               ref={designEl}
               className="relative bg-white pr-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
             >
-              <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.5em" }}>D</span>
-              <span style={{ fontFamily: "SatishSans, sans-serif" }}>esign</span>
+              <span style={{ fontFamily: "ImperialScript, sans-serif", fontSize: "1.5em" }}>D</span>
+              <span style={{ fontFamily: "HWCigars, sans-serif" }}>esign</span>
             </h2>
             <h2
               ref={processEl}
               className="relative bg-white pl-3 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap"
             >
-              <span style={{ fontFamily: "VarunCapsSans, sans-serif", fontSize: "1.5em" }}>P</span>
-              <span style={{ fontFamily: "SatishSans, sans-serif" }}>rocess</span>
+              <span style={{ fontFamily: "ImperialScript, sans-serif", fontSize: "1.5em" }}>P</span>
+              <span style={{ fontFamily: "HWCigars, sans-serif" }}>rocess</span>
             </h2>
           </div>
         </div>

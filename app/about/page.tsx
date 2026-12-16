@@ -200,7 +200,7 @@ export default function About() {
           <div className="mb-20">
             <p
               className="text-xl md:text-2xl text-gray-700 leading-snug mb-10"
-              style={{ fontFamily: "SatishSans, serif", fontWeight: 400 }}
+              style={{ fontFamily: "HWCigars, serif", fontWeight: 400 }}
             >
               I've helped startups take their digital products from idea to launch. These are some of the companies I've partnered with.
             </p>
@@ -281,7 +281,7 @@ export default function About() {
           <Reveal as="div" className="text-center mb-10">
             <p
               className="text-xl md:text-2xl text-gray-700 leading-snug mb-2"
-              style={{ fontFamily: "SatishSans, serif", fontWeight: 400 }}
+              style={{ fontFamily: "HWCigars, serif", fontWeight: 400 }}
             >
               Also Here
             </p>
@@ -384,7 +384,7 @@ export default function About() {
           <Reveal as="div" className="text-center mb-10">
             <p
               className="text-xl md:text-2xl text-gray-700 leading-snug mb-2"
-              style={{ fontFamily: "SatishSans, serif", fontWeight: 400 }}
+              style={{ fontFamily: "HWCigars, serif", fontWeight: 400 }}
             >
               My Toolkit
             </p>
@@ -438,7 +438,7 @@ export default function About() {
         <Reveal as="div" targets="children" stagger={120} className="text-center">
           <p
             className="text-2xl md:text-3xl text-gray-700 leading-snug mb-8"
-            style={{ fontFamily: "SatishSans, serif", fontWeight: 400 }}
+            style={{ fontFamily: "HWCigars, serif", fontWeight: 400 }}
           >
             If you're building something and need a designer who takes ownership end to end, let's talk.
           </p>

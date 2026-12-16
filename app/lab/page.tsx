@@ -53,7 +53,7 @@ export default function Lab() {
             <div className="relative z-10 max-w-[58%]">
               <div
                 className="text-2xl font-light tracking-tight mb-2 text-zinc-950"
-                style={{ fontFamily: 'SatishSans, sans-serif', letterSpacing: '-0.01em' }}
+                style={{ fontFamily: 'HWCigars, sans-serif', letterSpacing: '-0.01em' }}
               >
                 Iso Studio
               </div>
@@ -103,7 +103,7 @@ export default function Lab() {
             <div className="relative z-10 max-w-[58%]">
               <div
                 className="text-2xl font-light tracking-tight mb-2 text-zinc-950"
-                style={{ fontFamily: 'SatishSans, sans-serif', letterSpacing: '-0.01em' }}
+                style={{ fontFamily: 'HWCigars, sans-serif', letterSpacing: '-0.01em' }}
               >
                 Visitor Card
               </div>
@@ -150,7 +150,7 @@ export default function Lab() {
             <div className="relative z-10 max-w-[58%]">
               <div
                 className="text-2xl font-light tracking-tight mb-2 text-zinc-950"
-                style={{ fontFamily: 'SatishSans, sans-serif', letterSpacing: '-0.01em' }}
+                style={{ fontFamily: 'HWCigars, sans-serif', letterSpacing: '-0.01em' }}
               >
                 Bezier Sculptor
               </div>
@@ -220,7 +220,7 @@ export default function Lab() {
             <div className="relative z-10 max-w-[58%]">
               <div
                 className="text-2xl font-light tracking-tight mb-2 text-zinc-950"
-                style={{ fontFamily: 'SatishSans, sans-serif', letterSpacing: '-0.01em' }}
+                style={{ fontFamily: 'HWCigars, sans-serif', letterSpacing: '-0.01em' }}
               >
                 Specimen-09
               </div>
@@ -275,7 +275,7 @@ export default function Lab() {
             <div className="relative z-10 max-w-[58%]">
               <div
                 className="text-2xl font-light tracking-tight mb-2 text-zinc-950"
-                style={{ fontFamily: 'SatishSans, sans-serif', letterSpacing: '-0.01em' }}
+                style={{ fontFamily: 'HWCigars, sans-serif', letterSpacing: '-0.01em' }}
               >
                 Type Match
               </div>
@@ -305,10 +305,10 @@ export default function Lab() {
 
               <div
                 className="absolute inset-0 flex items-center justify-end pr-3 pt-2 text-7xl font-serif text-black"
-                style={{ fontFamily: 'SatishSans, Garamond, serif', letterSpacing: '-0.06em' }}
+                style={{ fontFamily: 'HWCigars, Garamond, serif', letterSpacing: '-0.06em' }}
               >
-                <span style={{ fontFamily: 'VarunCapsSans, serif', fontSize: '1.2em' }}>A</span>
-                <span style={{ fontFamily: 'SatishSans, serif', color: '#f97316', marginLeft: '-4px' }}>a</span>
+                <span style={{ fontFamily: 'ImperialScript, serif', fontSize: '1.2em' }}>A</span>
+                <span style={{ fontFamily: 'HWCigars, serif', color: '#f97316', marginLeft: '-4px' }}>a</span>
               </div>
             </div>
 
@@ -331,7 +331,7 @@ export default function Lab() {
             <div className="relative z-10 max-w-[58%]">
               <div
                 className="text-2xl font-light tracking-tight mb-2 text-zinc-950"
-                style={{ fontFamily: 'SatishSans, sans-serif', letterSpacing: '-0.01em' }}
+                style={{ fontFamily: 'HWCigars, sans-serif', letterSpacing: '-0.01em' }}
               >
                 Color
               </div>
@@ -392,7 +392,7 @@ export default function Lab() {
             <div className="relative z-10 pointer-events-none max-w-[58%]">
               <div
                 className="text-2xl font-light tracking-tight mb-2 text-zinc-950"
-                style={{ fontFamily: 'SatishSans, sans-serif', letterSpacing: '-0.01em' }}
+                style={{ fontFamily: 'HWCigars, sans-serif', letterSpacing: '-0.01em' }}
               >
                 Pixel Trail
               </div>

@@ -33,7 +33,7 @@ const QUESTION_POOL: Question[] = [
         preview: (
           <span
             className="text-2xl md:text-3xl font-light text-black select-none tracking-[0.02em]"
-            style={{ fontFamily: "SatishSans, sans-serif" }}
+            style={{ fontFamily: "HWCigars, sans-serif" }}
           >
             T<span style={{ letterSpacing: "-0.09em" }}>Y</span>P<span style={{ letterSpacing: "-0.07em" }}>O</span>GRA<span style={{ letterSpacing: "-0.05em" }}>P</span>HY
           </span>
@@ -47,7 +47,7 @@ const QUESTION_POOL: Question[] = [
         preview: (
           <span
             className="text-2xl md:text-3xl font-light text-black select-none"
-            style={{ fontFamily: "SatishSans, sans-serif", letterSpacing: "0.04em" }}
+            style={{ fontFamily: "HWCigars, sans-serif", letterSpacing: "0.04em" }}
           >
             T Y P O G R A P H Y
           </span>
@@ -70,7 +70,7 @@ const QUESTION_POOL: Question[] = [
         preview: (
           <span
             className="text-2xl md:text-3xl font-light text-black select-none"
-            style={{ fontFamily: "SatishSans, sans-serif", letterSpacing: "0.05em" }}
+            style={{ fontFamily: "HWCigars, sans-serif", letterSpacing: "0.05em" }}
           >
             V A L U E &nbsp; W A V E
           </span>
@@ -84,7 +84,7 @@ const QUESTION_POOL: Question[] = [
         preview: (
           <span
             className="text-2xl md:text-3xl font-light text-black select-none"
-            style={{ fontFamily: "SatishSans, sans-serif" }}
+            style={{ fontFamily: "HWCigars, sans-serif" }}
           >
             V<span style={{ letterSpacing: "-0.08em" }}>A</span>LUE &nbsp; W<span style={{ letterSpacing: "-0.08em" }}>A</span>V<span style={{ letterSpacing: "-0.08em" }}>E</span>
           </span>
@@ -252,7 +252,7 @@ const QUESTION_POOL: Question[] = [
         id: "a",
         label: "Sample A",
         preview: (
-          <h2 className="text-2xl font-light text-black max-w-xs leading-[1.65]" style={{ fontFamily: "SatishSans, sans-serif" }}>
+          <h2 className="text-2xl font-light text-black max-w-xs leading-[1.65]" style={{ fontFamily: "HWCigars, sans-serif" }}>
             Architecting Intention Into Every Pixel
           </h2>
         ),
@@ -263,7 +263,7 @@ const QUESTION_POOL: Question[] = [
         id: "b",
         label: "Sample B",
         preview: (
-          <h2 className="text-2xl font-light text-black max-w-xs leading-[1.15]" style={{ fontFamily: "SatishSans, sans-serif" }}>
+          <h2 className="text-2xl font-light text-black max-w-xs leading-[1.15]" style={{ fontFamily: "HWCigars, sans-serif" }}>
             Architecting Intention Into Every Pixel
           </h2>
         ),
@@ -767,7 +767,7 @@ export default function TypeMatchPage() {
             </span>
             <h2
               className="text-3xl md:text-4xl font-light text-black tracking-tight mb-4"
-              style={{ fontFamily: "SatishSans, sans-serif" }}
+              style={{ fontFamily: "HWCigars, sans-serif" }}
             >
               What is Type Match?
             </h2>
@@ -841,7 +841,7 @@ export default function TypeMatchPage() {
             <div className="mb-6">
               <h2
                 className="text-2xl md:text-3xl font-light text-black tracking-tight mb-2"
-                style={{ fontFamily: "SatishSans, sans-serif" }}
+                style={{ fontFamily: "HWCigars, sans-serif" }}
               >
                 {question.title}
               </h2>
@@ -932,7 +932,7 @@ export default function TypeMatchPage() {
             </span>
             <h2
               className="text-3xl md:text-4xl font-light text-black mb-3"
-              style={{ fontFamily: "SatishSans, sans-serif" }}
+              style={{ fontFamily: "HWCigars, sans-serif" }}
             >
               {getRank(score).title}
             </h2>
