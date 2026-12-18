@@ -796,7 +796,7 @@ function createGL(canvas: HTMLCanvasElement): GLState | null {
   return { gl, prog, tex, loc, layers: 0, texW: 0 };
 }
 
-function uploadCards(st: GLState, canvases: HTMLCanvasElement[]) {
+function uploadCards(st: GLState, canvases: HTMLCanvasElement[], useMipmaps = true) {
   const { gl, tex } = st;
   const w = canvases[0].width;
   const h = canvases[0].height;
@@ -805,13 +805,17 @@ function uploadCards(st: GLState, canvases: HTMLCanvasElement[]) {
   canvases.forEach((cv, i) => {
     gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, cv);
   });
-  gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
-  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  if (useMipmaps) {
+    gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  } else {
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  }
   gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   const an = (tex as unknown as { aniso: { TEXTURE_MAX_ANISOTROPY_EXT: number } | null }).aniso;
-  if (an) gl.texParameterf(gl.TEXTURE_2D_ARRAY, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+  if (an) gl.texParameterf(gl.TEXTURE_2D_ARRAY, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
   st.layers = canvases.length;
   st.texW = w;
 }
@@ -1127,7 +1131,7 @@ export function WarpCarousel({
         return cv;
       });
       texW = w;
-      if (gls) uploadCards(gls, cardCanvases);
+      if (gls) uploadCards(gls, cardCanvases, !hasVideos);
     };
 
     let W = 0;
@@ -1135,7 +1139,7 @@ export function WarpCarousel({
     let unit = 1;
     const resize = () => {
       const r = wrap.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, hasVideos ? 1.5 : 2);
       W = Math.max(2, Math.round(r.width * dpr));
       H = Math.max(2, Math.round(r.height * dpr));
       if (canvas.width !== W) canvas.width = W;
@@ -1211,29 +1215,33 @@ export function WarpCarousel({
       });
     };
 
-    const syncVideos = (setA: { layer: number }[], setB?: { layer: number }[]) => {
+    let lastVideoSync = -1;
+    const syncVideos = (setA: { layer: number }[], setB: { layer: number }[] | undefined, now: number) => {
       if (!hasVideos) return;
+      // Throttle canvas/GPU video texture uploads to ~30fps (matching source videos) while carousel motion stays 60fps+
+      if (lastVideoSync >= 0 && now - lastVideoSync < 0.031) return;
+      lastVideoSync = now;
+
       const activeLayers = new Set<number>();
       setA.forEach((s) => { if (s.layer >= 0) activeLayers.add(s.layer); });
       setB?.forEach((s) => { if (s.layer >= 0) activeLayers.add(s.layer); });
 
-      let anyUpdated = false;
+      if (gls) gls.gl.bindTexture(gls.gl.TEXTURE_2D_ARRAY, gls.tex);
+
       videoEls.forEach((v, idx) => {
         if (!v || !cardCanvases[idx]) return;
+        const isActive = L.visible && activeLayers.has(idx);
+        if (!isActive) {
+          if (!v.paused) v.pause();
+          return;
+        }
+        if (v.paused) v.play().catch(() => {});
+
         const cv = cardCanvases[idx];
-        if (paintVideoFrame(cv, v)) {
-          if (gls && activeLayers.has(idx)) {
-            const { gl, tex } = gls;
-            gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
-            gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, idx, cv.width, cv.height, 1, gl.RGBA, gl.UNSIGNED_BYTE, cv);
-            anyUpdated = true;
-          }
+        if (paintVideoFrame(cv, v) && gls) {
+          gls.gl.texSubImage3D(gls.gl.TEXTURE_2D_ARRAY, 0, 0, 0, idx, cv.width, cv.height, 1, gls.gl.RGBA, gls.gl.UNSIGNED_BYTE, cv);
         }
       });
-      if (anyUpdated && gls) {
-        gls.gl.bindTexture(gls.gl.TEXTURE_2D_ARRAY, gls.tex);
-        gls.gl.generateMipmap(gls.gl.TEXTURE_2D_ARRAY);
-      }
     };
 
     const draw = (now: number) => {
@@ -1241,7 +1249,7 @@ export function WarpCarousel({
       const { P, Pb, mix } = progressAt(now);
       const setA = poseSet(P);
       const setB = mix > 0 ? poseSet(Pb) : undefined;
-      syncVideos(setA, setB);
+      syncVideos(setA, setB, now);
       if (gls) {
         const { gl, prog, loc } = gls;
         gl.viewport(0, 0, W, H);

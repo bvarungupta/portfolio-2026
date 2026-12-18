@@ -17,8 +17,10 @@ const works = [
     title: 'Jio Tesseract',
     description: "Designed the full landing page experience for India's first consumer MR glasses. End to end — from user research and moodboarding to final visual design and handoff.",
     image: '/images/WorkImages/jio/thumbnail.webp',
+    video: '/video-thumbnails/jio_video_thumbnail.mp4',
     href: '/works/jio',
     year: '2025',
+    category: 'Consumer Hardware · MR',
     available: true,
     featured: true,
     accent: '#0F3CC9',
@@ -29,8 +31,10 @@ const works = [
     description: "A premium health and fitness tracking app that reads your body's natural rhythms to tell you what to do, when to do it, and how hard to push.",
     image: '/images/WorkImages/Sol/thumb_short.png',
     heroImage: '/images/WorkImages/Sol/main_thumb.png',
+    video: '/video-thumbnails/sol_video_mockup.mp4',
     href: '/works/sol',
     year: '2026',
+    category: 'Health & Fitness · iOS',
     available: true,
     featured: true,
     accent: '#FF9F0A',
@@ -43,8 +47,9 @@ const works = [
     heroImage: '/images/WorkImages/smartNationImages/SNN.png',
     href: '/works/smartNation',
     year: '2025',
+    category: 'Smart Home IoT · Brand & Product',
     available: true,
-    featured: true,
+    featured: false,
     accent: '#386BF6',
   },
   {
@@ -55,6 +60,7 @@ const works = [
     heroImage: '/images/WorkImages/blumeHealthImages/bh-01.png',
     href: '/works/blumeHealth',
     year: '2025',
+    category: 'HealthTech SaaS · Web',
     available: true,
     featured: false,
     accent: '#1F9E6F',
@@ -67,6 +73,7 @@ const works = [
     heroImage: '/images/WorkImages/skinSageImages/SS-01B.png',
     href: '/works/skinSage',
     year: '2025',
+    category: 'Skincare & AI · Mobile',
     available: true,
     featured: false,
     accent: '#3098FF',
@@ -79,6 +86,7 @@ const works = [
     heroImage: '/images/WorkImages/skillradius/SR-01.png',
     href: '/works/skillRadius',
     year: '2025',
+    category: 'EdTech · Web & Product',
     available: true,
     featured: false,
     accent: '#4E6CFF',
@@ -119,6 +127,30 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
   const lineEl     = useRef<HTMLDivElement>(null)
   const branchContainerRef = useRef<HTMLDivElement>(null)
   const [hoveredCta, setHoveredCta] = useState<string | null>(null)
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({})
+
+  // Pause work card videos when scrolled offscreen to save GPU/battery
+  useEffect(() => {
+    const videos = Object.values(videoRefs.current).filter(Boolean) as HTMLVideoElement[]
+    if (!videos.length || typeof IntersectionObserver === 'undefined') return
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target as HTMLVideoElement
+          if (entry.isIntersecting) {
+            if (vid.paused) vid.play().catch(() => {})
+          } else {
+            if (!vid.paused) vid.pause()
+          }
+        })
+      },
+      { rootMargin: '250px' }
+    )
+
+    videos.forEach((v) => io.observe(v))
+    return () => io.disconnect()
+  }, [featuredOnly, limit])
   const { startWorkTransition } = useWorkTransition()
 
   const handleWorkNavigate = (e: React.MouseEvent, work: typeof works[0], triggerEl: HTMLElement | null) => {
@@ -326,7 +358,16 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
           style={{ width: 'auto', height: '390px', top: '85%', right: 'calc(50% - 50vw - 25px)', transform: 'translateY(0px) rotate(-18deg)', filter: 'brightness(0) opacity(0.10)' }}
         />
 
-      <Reveal as="div" targets="children" stagger={200} className="flex flex-col gap-10 md:gap-16">
+      <Reveal
+        as="div"
+        targets="children"
+        stagger={200}
+        className={
+          featuredOnly
+            ? "grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
+            : "max-w-2xl mx-auto flex flex-col gap-8 md:gap-12"
+        }
+      >
         {(() => {
           const displayWorks = featuredOnly ? works.filter(w => w.featured) : works
           return (limit ? displayWorks.slice(0, limit) : displayWorks)
@@ -336,7 +377,7 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
             data-work-card
             onMouseEnter={() => setHoveredCta(work.num)}
             onMouseLeave={() => setHoveredCta(null)}
-            className="relative border grid grid-cols-1 md:grid-cols-2 transition-colors duration-300 ease-out"
+            className="relative border flex flex-col transition-colors duration-300 ease-out"
             style={{
               borderColor: hoveredCta === work.num ? work.accent : '#e5e7eb',
             }}
@@ -347,29 +388,29 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
             <Plus h="left"  v="bottom" active={hoveredCta === work.num} accent={work.accent} />
             <Plus h="right" v="bottom" active={hoveredCta === work.num} accent={work.accent} />
 
-            {/* Info — left on desktop, below image on mobile */}
-            <div className="p-6 md:p-10 flex flex-col justify-between order-2 md:order-1">
+            {/* Info — below thumbnail */}
+            <div className="p-5 md:p-6 flex flex-col justify-between flex-1 order-2">
               <div>
                 <h3
-                  className="text-2xl md:text-3xl font-light text-black mb-4"
+                  className="text-xl md:text-2xl font-light text-black mb-2.5"
                   style={{ fontFamily: 'HWCigars, sans-serif' }}
                 >
                   {work.title}
                 </h3>
                 <p
-                  className="text-sm text-gray-600 leading-relaxed max-w-sm"
+                  className="text-sm text-gray-600 leading-relaxed max-w-lg"
                   style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
                 >
                   {work.description}
                 </p>
               </div>
 
-              <div className="mt-8 flex items-end justify-between">
+              <div className="mt-5 md:mt-6 flex items-end justify-between">
                 <span
                   className="text-xs text-gray-600"
                   style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
                 >
-                  {work.year}
+                  {work.category ?? work.year}
                 </span>
                 {work.available && work.href && (
                   <Link
@@ -394,25 +435,42 @@ export default function WorkGallery({ limit, showViewMore, featuredOnly = false 
               </div>
             </div>
 
-            {/* Image — right on desktop, above info on mobile */}
+            {/* Thumbnail — top */}
             <Link
               href={work.href ?? '#'}
               data-card-image
               onClick={(e) => handleWorkNavigate(e, work, e.currentTarget)}
-              className="relative overflow-hidden order-1 md:order-2 aspect-square block bg-gray-100"
+              className="relative overflow-hidden order-1 aspect-[16/10] block bg-gray-100"
             >
-              {work.image && (
+              {(work.video || work.image) && (
                 <div
                   data-card-parallax
                   className="absolute inset-0 origin-top will-change-transform"
                 >
-                  <Image
-                    src={work.image}
-                    alt={work.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className={`object-cover ${work.title === 'Jio Tesseract' ? 'object-left' : 'object-center'}${work.available ? '' : ' blur-sm brightness-75'}`}
-                  />
+                  {work.video ? (
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[work.num] = el
+                      }}
+                      src={work.video}
+                      poster={work.image}
+                      aria-label={work.title}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      className={`w-full h-full object-cover pointer-events-none select-none${work.available ? '' : ' blur-sm brightness-75'}`}
+                    />
+                  ) : (
+                    <Image
+                      src={work.image}
+                      alt={work.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 1024px"
+                      className={`object-cover ${work.title === 'Jio Tesseract' ? 'object-left' : 'object-center'}${work.available ? '' : ' blur-sm brightness-75'}`}
+                    />
+                  )}
                 </div>
               )}
               {!work.available && (

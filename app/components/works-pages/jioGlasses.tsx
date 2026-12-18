@@ -1994,8 +1994,8 @@ export default function JioGlasses() {
           </div>
 
           <div className="w-full border-t border-gray-200 overflow-hidden relative">
-            <video className="w-full h-auto block" autoPlay loop muted playsInline>
-              <source src="/images/WorkImages/jio/demo.mp4" type="video/mp4" />
+            <video className="w-full h-auto block" autoPlay loop muted playsInline preload="metadata">
+              <source src="/video-thumbnails/jio_video_thumbnail.mp4" type="video/mp4" />
             </video>
           </div>
 
