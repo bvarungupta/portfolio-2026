@@ -303,6 +303,7 @@ export default function JioGlasses() {
     { id: 'jio-brief', label: 'Overview' },
     { id: 'jio-problem', label: 'The Problem' },
     { id: 'jio-solution', label: 'The Solution' },
+    { id: 'jio-the-design', label: 'The Design' },
     { id: 'jio-objectives', label: 'Objectives' },
     { id: 'jio-user-research', label: 'User Research' },
     { id: 'jio-empathy-map', label: 'Empathy Maps' },
@@ -310,7 +311,6 @@ export default function JioGlasses() {
     { id: 'jio-wireflow', label: 'Wireflow' },
     { id: 'jio-moodboard', label: 'Moodboard' },
     { id: 'jio-design-system', label: 'Design System' },
-    { id: 'jio-the-design', label: 'The Design' },
   ];
 
   useEffect(() => { setMounted(true); }, []);
@@ -651,6 +651,102 @@ export default function JioGlasses() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* ── The Design Section ───────────────────────────────────────── */}
+        <div id="jio-the-design" className="relative border-b border-gray-200">
+          <Plus h="left" v="top" />
+          <Plus h="right" v="top" />
+          <div className="px-6 md:px-10 py-8 md:py-12">
+            <div className="max-w-3xl">
+              <SectionLabel>The Design</SectionLabel>
+              <SectionHeading>A landing page built to make an unfamiliar product feel inevitable.</SectionHeading>
+              <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                Every screen was designed with one question in mind — does this move the user one step closer to believing JioGlass was made for them? Here is how it came together, screen by screen.
+              </p>
+            </div>
+          </div>
+
+          <div className="w-full border-t border-gray-200 overflow-hidden relative">
+            <video className="w-full h-auto block" autoPlay loop muted playsInline preload="metadata">
+              <source src="/video-thumbnails/jio_video_thumbnail.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          {/* 01 / Desktop Experience */}
+          <div className="border-t border-gray-200">
+            <div className="px-6 md:px-10 py-8 md:py-10">
+              <div className="max-w-3xl space-y-3">
+                <SectionLabel>01 / Desktop</SectionLabel>
+                <SectionHeading>Wide-canvas storytelling built for high-clarity exploration.</SectionHeading>
+                <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                  On desktop, visitors had space to pause and absorb an unfamiliar hardware category. The layout leads with high-contrast product framing and interactive video demos to establish immediate credibility, before guiding users through real-world mixed reality scenarios across productivity, entertainment, and learning.
+                </p>
+                <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                  Each section was paced to answer one barrier at a time — what JioGlass feels like to wear, how it connects to existing devices, and why it fits naturally into everyday workflows — culminating in clear specification breakdowns and a low-friction purchase or demo flow.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-col divide-y divide-gray-200 border-t border-gray-200">
+              {[
+                { src: '/images/WorkImages/jio/mockups/laptop mockup1.webp', alt: 'JioGlass desktop hero landing page mockup' },
+                { src: '/images/WorkImages/jio/mockups/laptop mockup2.webp', alt: 'JioGlass desktop product features mockup' },
+                { src: '/images/WorkImages/jio/mockups/laptop mockup3.webp', alt: 'JioGlass desktop experience showcase mockup' },
+              ].map((item) => (
+                <div
+                  key={item.src}
+                  className="w-full overflow-hidden bg-gray-50 cursor-zoom-in group"
+                  onClick={() => setZoomedImage(item)}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 02 / Mobile Experience */}
+          <div className="border-t border-gray-200">
+            <div className="px-6 md:px-10 py-8 md:py-10">
+              <div className="max-w-3xl space-y-3">
+                <SectionLabel>02 / Mobile</SectionLabel>
+                <SectionHeading>Thumb-friendly hierarchy for discovery on the go.</SectionHeading>
+                <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                  Since a large share of Indian consumers discover new hardware on mobile first, the experience was restructured into a tighter vertical cadence — condensing multi-column desktop spreads into focused, swipeable cards without losing visual impact.
+                </p>
+                <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                  Typography scales, tap targets, and sticky quick-actions were tuned for effortless one-handed scrolling, keeping key product proof points, demo bookings, and pricing legible at a glance on compact viewports.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-col divide-y divide-gray-200 border-t border-gray-200">
+              {[
+                { src: '/images/WorkImages/jio/mockups/mobile mockup 1.webp', alt: 'JioGlass mobile landing page mockup 1' },
+                { src: '/images/WorkImages/jio/mockups/mobile mockup2.webp', alt: 'JioGlass mobile landing page mockup 2' },
+                { src: '/images/WorkImages/jio/mockups/mobile mockup 3.webp', alt: 'JioGlass mobile landing page mockup 3' },
+              ].map((item) => (
+                <div
+                  key={item.src}
+                  className="w-full overflow-hidden bg-gray-50 cursor-zoom-in group"
+                  onClick={() => setZoomedImage(item)}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <Plus h="left" />
+          <Plus h="right" />
         </div>
 
         {/* ── Objectives Section ───────────────────────────────────────── */}
@@ -1977,30 +2073,6 @@ export default function JioGlasses() {
             <Plus h="left" />
             <Plus h="right" />
           </div>
-        </div>
-
-        {/* ── The Design Section ───────────────────────────────────────── */}
-        <div id="jio-the-design" className="relative border-b border-gray-200">
-          <Plus h="left" v="top" />
-          <Plus h="right" v="top" />
-          <div className="px-6 md:px-10 py-8 md:py-12">
-            <div className="max-w-3xl">
-              <SectionLabel>The Design</SectionLabel>
-              <SectionHeading>A landing page built to make an unfamiliar product feel inevitable.</SectionHeading>
-              <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
-                Every screen was designed with one question in mind — does this move the user one step closer to believing JioGlass was made for them? Here is how it came together, screen by screen.
-              </p>
-            </div>
-          </div>
-
-          <div className="w-full border-t border-gray-200 overflow-hidden relative">
-            <video className="w-full h-auto block" autoPlay loop muted playsInline preload="metadata">
-              <source src="/video-thumbnails/jio_video_thumbnail.mp4" type="video/mp4" />
-            </video>
-          </div>
-
-          <Plus h="left" />
-          <Plus h="right" />
         </div>
 
         {/* Zoom Lightbox Modal */}
